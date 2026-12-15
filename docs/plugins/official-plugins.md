@@ -1,15 +1,27 @@
 # Official Plugins
 
-Official public Oryven plugins will be listed here as soon as they are released.
+All official public Oryven plugins are open-source, packaged with automated GitHub Releases (`.zip`), and can be installed directly from **Admin Console → Plugins → Install from GitHub**.
 
-::: info Coming Soon
-There are currently **no public official plugins** published yet. Oryven's plugin runtime, permission approval flow, GitHub/ZIP installer, and `@oryven/plugin-sdk` are already live and ready for both upcoming official plugins and community extensions.
-:::
+## Discord Webhooks
 
-## Community & Custom Plugins
+- **Repository**: [imLolloTv/oryven-plugin-discord](https://github.com/imLolloTv/oryven-plugin-discord)
+- **What it does**: Send rich color-coded Discord embeds when movies, TV shows, or episodes are watched and rated, complete with webhook validation, live test embed delivery, and one-click sharing of recent watch activity.
 
-You can already build and install your own plugins from any public or private GitHub repository or `.zip` bundle via **Admin Console → Plugins**.
+## ICS Calendar Export
 
-- Learn how the sandbox and permission model work in [Plugin Architecture](/plugins/overview).
-- Create your own extension with [Building a Plugin](/plugins/developing).
-- Want to propose an official plugin? Open a feature request on [GitHub Issues](https://github.com/imLolloTv/oryven/issues).
+- **Repository**: [imLolloTv/oryven-plugin-ics-calendar](https://github.com/imLolloTv/oryven-plugin-ics-calendar)
+- **What it does**: Export your upcoming Oryven TV episodes and movie releases as RFC 5545 `.ics` iCalendar files (with optional release-day `VALARM` reminders) compatible with Google Calendar, Apple Calendar, Outlook, and Nextcloud.
+
+## Oryven Wrapped
+
+- **Repository**: [imLolloTv/oryven-plugin-wrapped](https://github.com/imLolloTv/oryven-plugin-wrapped)
+- **What it does**: Generate shareable year-in-review **Oryven Wrapped** poster cards (1080×1350 SVG & PNG) from your watch time, movies & episodes watched, longest streak, average rating, and top genres.
+
+## Watch Providers
+
+- **Repository**: [imLolloTv/oryven-plugin-watch-providers](https://github.com/imLolloTv/oryven-plugin-watch-providers)
+- **What it does**: Check where titles in your Oryven library are available to **Stream**, **Rent**, or **Buy** in your region (`IT`, `US`, `GB`, `DE`, `FR`, `ES`, `CA`, `JP`) using TMDB Watch Providers.
+
+---
+
+Want to build your own plugin? See [Building a Plugin](/plugins/developing).
