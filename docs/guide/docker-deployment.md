@@ -5,7 +5,7 @@ Oryven ships as a production-ready Docker Compose stack consisting of:
 - `oryven-web` — Static React PWA served by Nginx (also proxies `/api/*` to the API)
 - `oryven-api` — Bun + Hono REST & OpenAPI backend
 - `oryven-worker` — Background worker for scheduled jobs, notifications, and imports
-- `postgres` — PostgreSQL 17 with Row-Level Security (RLS)
+- `oryven_postgres` — PostgreSQL 18 (`postgres:18-alpine`) with Row-Level Security (RLS)
 
 ## Quick Start
 

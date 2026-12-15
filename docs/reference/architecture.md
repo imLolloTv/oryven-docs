@@ -4,7 +4,7 @@ Oryven is architected as a **TypeScript Modular Monolith** powered by:
 
 - **Runtime**: [Bun](https://bun.sh/)
 - **Backend API**: [Hono](https://hono.dev/) + `@hono/zod-openapi`
-- **Database**: PostgreSQL 17 + [Drizzle ORM](https://orm.drizzle.team/)
+- **Database**: PostgreSQL 18 + [Drizzle ORM](https://orm.drizzle.team/)
 - **Frontend**: React 19 + Vite + Tailwind CSS v4 + `@oryven/ui`
 
 ## Monorepo Layout
