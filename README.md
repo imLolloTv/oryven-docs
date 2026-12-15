@@ -12,3 +12,7 @@ bun run docs:dev
 ```
 
 Open a Pull Request against `main` — once merged, GitHub Actions automatically rebuilds and publishes the site.
+
+## AI Disclosure
+
+This project and its documentation were designed, developed, and written with the assistance of **Artificial Intelligence (AI)** tools, under human direction, review, and curation. Contributions, corrections, and improvements from the community are always welcome!

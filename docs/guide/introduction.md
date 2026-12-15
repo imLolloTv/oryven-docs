@@ -18,3 +18,9 @@ It is designed for people who want a fast, cinema-grade personal archive without
 - Ready to deploy? Head to [Docker Deployment](/guide/docker-deployment).
 - Want to customize settings? See [Configuration (.env)](/guide/configuration).
 - Setting up SSO? Read [OIDC / SSO Setup](/admin/oidc-sso).
+
+## AI Disclosure
+
+::: info Built with AI
+Oryven and its official ecosystem repositories (including this documentation site and official plugins) were designed, developed, and documented with the assistance of **Artificial Intelligence (AI)** tools, under human direction, review, and curation. Community audits, bug reports, and Pull Requests are always welcome!
+:::
