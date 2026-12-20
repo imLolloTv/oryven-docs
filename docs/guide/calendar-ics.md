@@ -1,27 +1,34 @@
 # Release Calendar & ICS Feeds
 
-Oryven tracks upcoming episodes for your ongoing TV shows and anime, as well as upcoming movie releases, in the **Calendar** section (available in both **Agenda** and **Month** views, plus personal **Reminders**).
+Oryven tracks upcoming episodes for your ongoing TV shows and anime, as well as upcoming movie releases, in the built-in **Calendar** section (available in both **Agenda** and **Month** views, plus personal **Reminders**).
 
-## Subscribing from External Calendar Apps
+## Subscribing from External Calendar Apps (Official Plugin)
 
-You can subscribe to your Oryven release schedule in **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, or **Nextcloud** using RFC 5545 `.ics` feeds.
+Subscribable RFC 5545 `.ics` feeds for **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, and **Nextcloud** are provided exclusively by the official **ICS Calendar** plugin ([`imLolloTv/oryven-plugin-ics-calendar`](https://github.com/imLolloTv/oryven-plugin-ics-calendar)).
 
-Oryven supports **two** ways to subscribe — pick **one** depending on your needs:
+::: warning Upgrading from `v1.0.0-rc.1` / `v1.0.0-rc.2`
+The legacy core endpoint `GET /api/v1/calendar/feed.ics` was removed in `v1.0.0` (returns `410 Gone`). Install the official **ICS Calendar** plugin and update your calendar subscription URL to `/api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=ory_pat_…`.
+:::
 
-| Method | Endpoint | Token Type | When to Choose |
-| --- | --- | --- | --- |
-| **Core ICS Feed** *(built-in)* | `GET /api/v1/calendar/feed.ics?token=<KEY>` | Personal API Key (`ory_pat_…` with `calendar:read`) | Zero plugins required; works out of the box. |
-| **ICS Calendar Plugin** *(official plugin)* | `GET /api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=<KEY>` | Personal API Key (`ory_pat_…` with `calendar:read`) | Adds customizable calendar name, lookahead horizon (`horizonDays`), and an interactive export/subscription page in the sidebar. |
+### Step 1 — Install & Activate the ICS Calendar Plugin
 
-### Step 1 — Create a Personal API Key
+1. Open **Admin → Plugins**.
+2. Install `https://github.com/imLolloTv/oryven-plugin-ics-calendar` (or upload the release `.zip`), approve its permissions, and click **Approve & Activate**.
+3. Optionally configure `calendarName` (default `Oryven Releases`) and `horizonDays` (default `90`, range `7–365`).
+
+### Step 2 — Create a Personal API Key
 
 1. Open **Settings → API Keys & Apps**.
 2. Click **Create API Key**, give it a label (e.g. `Apple Calendar`), and grant the **`calendar:read`** scope.
 3. Copy the generated `ory_pat_…` key (shown once).
 
-### Step 2 — Subscribe in Your Calendar App
+### Step 3 — Subscribe in Your Calendar App
 
-Use the feed URL with `?token=ory_pat_...`:
+Use the plugin feed URL with `?token=ory_pat_...` (you can also copy it directly from the **ICS Calendar** sidebar page):
+
+```text
+https://<your-oryven-domain>/api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=ory_pat_...
+```
 
 - **Apple Calendar (macOS / iOS)**: *File → New Calendar Subscription…* (or *Settings → Calendar → Accounts → Add Subscribed Calendar*) and paste the URL.
 - **Google Calendar**: *Other calendars → `+` → From URL* and paste the URL.
@@ -29,4 +36,4 @@ Use the feed URL with `?token=ory_pat_...`:
 
 ### Revoking Access
 
-Because calendar subscriptions authenticate with a revocable Personal API Key, you can revoke access at any time from **Settings → API Keys & Apps** by deleting that key without affecting your password or other sessions.
+Because calendar subscriptions authenticate with a revocable Personal API Key, you can revoke access immediately at any time from **Settings → API Keys & Apps** by deleting that key without affecting your password or active sessions.

@@ -30,7 +30,7 @@ Oryven distinguishes between **three** authentication mechanisms:
 | **Catalog & Discover** | `/api/v1/discover/*`, `/api/v1/catalog/*`, `/api/v1/movies/*`, `/api/v1/tv/*`, `/api/v1/anime/*` | Unified TMDB/AniList search, movie/TV/anime details, season/episode sync. |
 | **Library & Activity** | `/api/v1/library/*`, `/api/v1/activity/*`, `/api/v1/watches/*` | Personal tracking, ratings, notes, append-only watch history, playback progress. |
 | **Collections** | `/api/v1/collections/*` | Private, shared, and collaborative collections with viewer/editor roles. |
-| **Calendar & Reminders** | `/api/v1/calendar/*`, `/api/v1/calendar/feed.ics` | Release schedule, personal reminders, and built-in RFC 5545 ICS feed. |
+| **Calendar & Reminders** | `/api/v1/calendar` | In-app release schedule and personal reminders (subscribable `.ics` feeds are provided exclusively by `oryven-plugin-ics-calendar` at `/api/v1/p/oryven-plugin-ics-calendar/feed.ics`). |
 | **Statistics & Export** | `/api/v1/statistics/*`, `/api/v1/export/*` | Heatmaps, streaks, viewing goals, portable JSON export & idempotent restore. |
 | **Community & Moderation** | `/api/v1/community/*`, `/api/v1/moderation/*` | Public profiles, follow/block/mute, reviews, comments, reactions, reports & appeals. |
 | **Notifications & Push** | `/api/v1/notifications/*`, `/api/v1/email/*` | In-app notifications, Web Push VAPID subscriptions, preferences, admin SMTP/relay. |
