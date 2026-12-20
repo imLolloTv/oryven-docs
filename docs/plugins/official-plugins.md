@@ -21,11 +21,8 @@ All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 - **What it does**: Provides an interactive **ICS Calendar** sidebar page and a customizable RFC 5545 `.ics` subscription feed at:
   `GET /api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=<ory_pat_…>` (using `auth: "token"`).
 - **Permissions**: `api.routes` *(sensitive)*, `calendar.read`, `library.read`, `media.read`, `ui.register`
-- **Configuration**: `calendarName` (default `Oryven Releases`) and `horizonDays` (default `90`).
-
-::: tip Core ICS Feed vs. ICS Calendar Plugin
-Oryven Core also includes a built-in feed at `GET /api/v1/calendar/feed.ics?token=<ory_pat_…>`. Both use a Personal API Key (`ory_pat_…` with `calendar:read`), but are separate URLs — pick **one** to subscribe to in your calendar app. See [Release Calendar & ICS Feeds](/guide/calendar-ics).
-:::
+- **Configuration**: `calendarName` (default `Oryven Releases`) and `horizonDays` (default `90`, range `7–365`).
+- **Note**: In `v1.0.0`, this plugin is the sole source of subscribable `.ics` calendar feeds (the old core `/api/v1/calendar/feed.ics` route returns `410 Gone`). See [Release Calendar & ICS Feeds](/guide/calendar-ics).
 
 ---
 

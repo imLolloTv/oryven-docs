@@ -23,7 +23,7 @@ Oryven uses distinct, prefixed, SHA-256-hashed tokens for different purposes:
 - Keep `ORYVEN_BIND_ADDRESS=127.0.0.1` when running a reverse proxy on the same host so Oryven is not exposed directly over plain HTTP.
 - Terminate TLS at your reverse proxy (Nginx, Caddy, Traefik, or a Zero Trust tunnel/proxy) and set `APP_URL` and `CORS_ORIGIN` to your `https://` origin.
 - If you enable OIDC SSO, always use an **`https://`** `OIDC_ISSUER_URL` (Oryven rejects non-HTTPS issuers with an explicit configuration error).
-- If you place an external authentication proxy in front of Oryven, ensure `/api/v1/calendar/feed.ics` and any token-authenticated plugin routes remain reachable if you use external calendar apps.
+- If you place an external authentication proxy in front of Oryven, ensure token-authenticated plugin routes (such as `/api/v1/p/oryven-plugin-ics-calendar/feed.ics`) remain reachable if you use external calendar apps.
 
 ## Plugin Trust Model
 
