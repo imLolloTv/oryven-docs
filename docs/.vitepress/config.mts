@@ -32,13 +32,23 @@ export default defineConfig({
           { text: "Docker Deployment", link: "/guide/docker-deployment" },
           { text: "Configuration (.env)", link: "/guide/configuration" },
           { text: "First-Time Setup", link: "/guide/first-setup" },
-          { text: "Upgrading & Backups", link: "/guide/upgrading" },
+          { text: "Upgrading, Updates & Backups", link: "/guide/upgrading" },
+        ],
+      },
+      {
+        text: "User Features",
+        items: [
+          { text: "Community, Privacy & Moderation", link: "/guide/community" },
+          { text: "Release Calendar & ICS Feeds", link: "/guide/calendar-ics" },
+          { text: "Imports & Portable Backups", link: "/guide/imports" },
+          { text: "Push Notifications & PWA", link: "/guide/notifications-pwa" },
         ],
       },
       {
         text: "Administration",
         items: [
           { text: "Users, Roles & Invites", link: "/admin/users-and-invites" },
+          { text: "Security Best Practices", link: "/admin/security" },
           { text: "OIDC / SSO Setup", link: "/admin/oidc-sso" },
           { text: "Email & SMTP", link: "/admin/email-smtp" },
           { text: "System & Audit Logs", link: "/admin/audit-logs" },
@@ -83,7 +93,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: "Released under the AGPL-3.0 License. Community contributions welcome!",
+      message: "Released under the AGPL-3.0 License. Documentation is English-only for v1.",
       copyright: "Oryven Documentation · Powered by VitePress & GitHub Pages",
     },
   },

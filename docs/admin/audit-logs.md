@@ -1,34 +1,42 @@
 # System & Audit Logs
 
-Oryven includes a persistent **System Log & Audit Log** accessible exclusively to administrators under **Admin Console → Logs** (`/admin/logs`).
+Oryven includes a persistent, searchable **System & Audit Log** console in **Admin → Logs**.
 
-## What Is Recorded
+## Complete API Coverage
 
-### Audit Log (`logType = "audit"`)
+A global audit middleware automatically records:
 
-- **Authentication & Account**: local login, registration, logout, logout-all, password reset requested/completed, personal API key created/revoked.
-- **User Administration**: account approval/rejection, role changes, suspension/reactivation, account deletion, admin-initiated password reset.
-- **Invites**: invite created, invite emailed, invite redeemed, invite revoked, invite deleted.
-- **Instance Configuration**: registration mode changes, default instance language changes, telemetry toggle, SMTP/relay settings updated, test emails sent.
-- **Plugins**: plugin enabled/permissions approved, disabled, uninstalled.
+- **Every API mutation** (`POST`, `PUT`, `PATCH`, `DELETE`) across the entire platform.
+- **Denied accesses**, including `401 Unauthorized`, `403 Forbidden`, and authenticated `404 Not Found` probes.
+- Explicit domain events (logins, registrations, invite redemptions, role changes, plugin installs/updates, moderation actions, and system updates).
 
-### System Log (`logType = "system"`)
+## Log Categories
 
-- Instance startup events (version, environment, OIDC status)
-- Email/SMTP delivery failures
-- Unhandled internal server errors (`5xx`)
+Logs are classified into **14 categories**:
 
-## Filtering & Search
+| Category | Covers |
+| --- | --- |
+| `auth` | Sign-ins, logouts, registrations, OIDC callbacks, password resets |
+| `users` | User profile updates, role changes, activations/deactivations, API keys |
+| `invites` | Registration invite creation, redemption, and revocation |
+| `instance` | Instance settings, telemetry toggle, core updates |
+| `email` | SMTP / HTTP relay configuration and test sends |
+| `plugins` | Plugin install, activation, deactivation, update, uninstall, GitHub OAuth/PAT |
+| `moderation` | Reports, moderation actions, and appeals |
+| `community` | Follows, blocks, mutes, reviews, comments, reactions |
+| `library` | Library additions, status changes, ratings, notes |
+| `activity` | Logged watches, rewatches, playback progress updates |
+| `collections` | Collection creation, edits, collaborator changes |
+| `calendar` | Calendar reminders and schedule operations |
+| `import` | Import jobs and portable JSON restores |
+| `system` | Startup events, background maintenance, system errors |
 
-The Admin Logs console supports filtering by:
+## Retention & Automatic Pruning
 
-- **Log type** (`All`, `Audit`, `System`)
-- **Severity** (`info`, `warn`, `error`, `critical`)
-- **Category** (`auth`, `users`, `invites`, `instance`, `email`, `plugins`, `moderation`, `system`)
-- **Actor username**
-- **Date range** (`from` / `to`)
-- **Free-text search** across message, action, actor, and target ID
+- **Default retention**: **90 days**.
+- **Configurable range**: **7 to 3,650 days** via `AUDIT_LOG_RETENTION_DAYS` in `.env`.
+- Expired rows are pruned automatically on a daily cadence.
 
-## Privacy & Secret Redaction
+## Automatic Secret Redaction
 
-Every log entry passes through `sanitizeLogMetadata()` before reaching PostgreSQL. Keys matching `password`, `secret`, `token`, `apiKey`, `authorization`, `cookie`, `hash`, `smtpPassword`, `relayApiKey`, or `clientSecret` are recursively redacted to `[REDACTED]`.
+Before any log entry is persisted to PostgreSQL, Oryven recursively redacts sensitive keys (`password`, `secret`, `token`, `apiKey`, `authorization`, `cookie`, `session`, `hash`, `credential`, `privateKey`, `smtpPassword`, `relayApiKey`, `accessToken`, `refreshToken`, `clientSecret`) to `[REDACTED]`.
