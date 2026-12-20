@@ -1,30 +1,172 @@
 # Building a Plugin
 
-Oryven provides an official SDK (`@oryven/plugin-sdk`) and scaffolding CLI (`@oryven/create-oryven-plugin`) to create your own plugins.
+This guide documents the **Oryven Plugin SDK `0.2.0`** contract enforced by Oryven Core.
 
-## Manifest Structure
+## Quick Start with `@oryven/create-oryven-plugin`
 
-Every plugin must include a `manifest.json` at its root:
+You can scaffold a valid starter plugin using the workspace CLI:
+
+```bash
+bunx @oryven/create-oryven-plugin oryven-plugin-hello "Hello Plugin"
+```
+
+This generates an immediately installable structure:
+
+- `oryven-plugin.json` — Valid manifest targeting `sdkVersion: "0.2.0"`, `author: { name }`, `oryvenVersion: { min: "0.1.0" }`, and dot-notation permissions (`["library.read", "ui.register"]`).
+- `package.json` — Minimal ES module package metadata.
+- `ui/index.html` — Bundled UI extension linked to `/api/v1/plugins/theme.css`.
+- `README.md` — Installation instructions for **Admin → Plugins** (GitHub URL or `.zip`).
+
+## Manifest (`oryven-plugin.json`)
+
+Every plugin must include `oryven-plugin.json` at the root of the repository or `.zip` archive (`plugin.json` is also accepted as a fallback, though `oryven-plugin.json` is preferred).
+
+### Required Fields
+
+- `id`: Lowercase slug (`^[a-z][a-z0-9-]{2,63}$`)
+- `name`: Display name
+- `description`: Short summary
+- `version`: Exact SemVer (e.g. `"1.0.0"`)
+- `author`: **Object** `{ "name": "Your Name", "url": "https://..." }` (`url` is optional)
+- `oryvenVersion`: `{ "min": "0.1.0" }` (optional `max`)
+- `sdkVersion`: Exact SemVer matching the host SDK — **`"0.2.0"`** (no `^` prefix)
+
+### Complete Valid Example
 
 ```json
 {
-  "id": "my-awesome-plugin",
-  "name": "My Awesome Plugin",
+  "id": "oryven-plugin-example",
+  "name": "Example Plugin",
+  "description": "Demonstrates a valid Oryven SDK 0.2.0 plugin manifest.",
   "version": "1.0.0",
-  "description": "Syncs watch history with an external service.",
-  "sdkVersion": "1.0.0",
-  "permissions": ["ui.register", "library:read", "library:write"],
+  "repositoryUrl": "https://github.com/example/oryven-plugin-example",
+  "author": {
+    "name": "Example Author",
+    "url": "https://github.com/example"
+  },
+  "oryvenVersion": {
+    "min": "0.1.0"
+  },
+  "sdkVersion": "0.2.0",
+  "permissions": [
+    "library.read",
+    "ui.register"
+  ],
+  "configSchema": [
+    {
+      "key": "accentLabel",
+      "label": "Header Label",
+      "description": "Optional label displayed inside the plugin page.",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "events": [],
+  "jobs": [],
+  "routes": [],
+  "allowedDomains": [],
   "uiExtensions": [
     {
-      "id": "settings",
+      "id": "example-page",
       "point": "navigation.item",
-      "title": "My Plugin",
-      "entry": "ui/index.html"
+      "title": "Example",
+      "description": "Standalone plugin page shown in the sidebar and /plugins.",
+      "entryPath": "ui/index.html"
     }
-  ]
+  ],
+  "clientScripts": [],
+  "dependencies": []
 }
 ```
 
-## Distribution
+## Permissions (`PLUGIN_PERMISSIONS`)
 
-Package your plugin as a GitHub Release `.zip` asset containing `manifest.json` and any `ui/` assets, then install it directly from **Admin Console → Plugins → Install from GitHub** or **Upload ZIP**.
+All permissions use **dot-notation**. Oryven defines **21 permissions**, of which **9 are sensitive** (flagged with a warning badge in **Admin → Plugins**):
+
+| Permission | Sensitive | Description |
+| --- | --- | --- |
+| `media.read` | No | Read movies, TV shows, seasons, and episode metadata. |
+| `media.write` | **Yes** | Create or update catalog metadata records. |
+| `library.read` | No | Read a user's tracked library items and watch status. |
+| `library.write` | **Yes** | Add, update, or remove items in a user's library. |
+| `activity.read` | No | Read watch history, partial playback progress, and ratings. |
+| `activity.write` | **Yes** | Log watches, update playback progress, or modify activity records. |
+| `collections.read` | No | Read a user's personal or shared collections. |
+| `collections.write` | **Yes** | Create or modify collections and their items. |
+| `calendar.read` | No | Read upcoming movie and episode release dates for a user. |
+| `tmdb.read` | No | Perform read-only GET requests against TMDB v3 endpoints using the instance's `TMDB_API_KEY` without exposing the key. |
+| `users.read` | No | Read basic profile metadata (username, locale, role). |
+| `storage.read` | No | Read key-value entries inside this plugin's isolated storage namespace. |
+| `storage.write` | No | Write or delete key-value entries inside this plugin's isolated storage namespace. |
+| `events.subscribe` | No | Receive notifications when core domain events occur. |
+| `events.emit` | **Yes** | Publish realtime updates to connected clients on the Oryven event bus. |
+| `jobs.schedule` | No | Register recurring background jobs with bounded execution limits. |
+| `api.routes` | **Yes** | Expose custom HTTP endpoints under `/api/v1/p/<plugin-id>/*`. |
+| `network.fetch` | **Yes** | Perform outbound HTTP requests to domains allowlisted in `allowedDomains`. |
+| `notifications.write` | **Yes** | Create in-app notifications for users. |
+| `ui.register` | No | Add pages, settings panels, or media detail sections inside Oryven. |
+| `ui.script` | **Yes** | Load custom JavaScript bundles in the browser (requires explicit admin review). |
+
+## Configuration & Secrets (`configSchema`)
+
+Declare user/admin configuration fields in `configSchema` using types: `string`, `number`, `boolean`, `secret`, `url`, or `select` (with `options: [...]`).
+
+- Fields with `type: "secret"` are stored server-side and never returned in plaintext to browsers.
+- Server handlers read non-secret config from `ctx.config` and secrets via `await ctx.getSecret("key")`.
+
+## Custom API Routes (`/api/v1/p/<pluginId>/*`)
+
+Requires the `api.routes` permission. Declare each route in `routes`:
+
+- `method`: `GET`, `POST`, `PUT`, `PATCH`, or `DELETE`
+- `path`: Sub-path starting with `/` (e.g. `/feed.ics` or `/items/:id`)
+- `auth`:
+  - `user`: Authenticated Oryven session or Personal API Key
+  - `admin`: `ADMIN` or `OWNER` role required
+  - `token`: Personal API Key via `?token=ory_pat_…` or `Authorization: Bearer …`
+  - `public`: Unauthenticated (only after explicit admin approval)
+- `handler` (bundled JS/MJS file inside the plugin) or `upstreamPath`
+- `rateLimitPerMinute`: Per-route rate limit (`1`–`600`, default `60`)
+
+Route handlers receive `(req, ctx)` where `ctx` exposes:
+
+- `ctx.config` and `ctx.getSecret(key)`
+- `ctx.storage` (`get`, `set`, `delete`, `list` with `"global"` or `"user"` scope; requires `storage.read` / `storage.write`)
+- `ctx.data` (`getCalendarItems`, `getLibrary`, `getActivity`, `getCollections`)
+- `ctx.tmdb` (`isConfigured()`, `get(path, params)` — requires `tmdb.read`, injects the instance's `TMDB_API_KEY` server-side)
+- `ctx.fetch(url, init)` — requires `network.fetch` and enforces `allowedDomains` + SSRF blocking
+- `ctx.events.emit(type, payload, targetUserId)` — requires `events.emit`
+
+## Core Domain Events & Scheduled Jobs
+
+Oryven emits **18 core event types** (`CORE_EVENT_TYPES`):
+
+`media.created`, `media.updated`, `library.item.added`, `library.item.updated`, `library.item.removed`, `activity.created`, `activity.updated`, `activity.deleted`, `playback.progress`, `collection.created`, `collection.updated`, `notification.created`, `user.created`, `plugin.activated`, `plugin.deactivated`, `plugin.updated`, `plugin.event`, `system.update.available`.
+
+- Declare subscribed event types in `events` and a server-side module path in `eventHandler` (requires `events.subscribe`).
+- **Note on ratings & reviews**: There are currently no separate `rating.created` or `review.created` event types — subscribe to `library.item.updated` to react to rating and note changes.
+- Recurring background tasks can be declared in `jobs` (`id`, `description`, `schedule`, `timeoutMs`, `maxRetries`) with `jobs.schedule`.
+
+## UI Extensions
+
+Declare UI extensions in `uiExtensions` (requires `ui.register`) targeting one of the 5 official points:
+
+| Extension Point | Where It Renders |
+| --- | --- |
+| `settings.page` | Listed as a standalone page in `/plugins` (optional `adminOnly: true`) |
+| `navigation.item` | Shown in the sidebar (*Active Plugins*) and listed in `/plugins` |
+| `media.detail.section` | Embedded inside Movie and TV Show detail pages |
+| `dashboard.widget` | Embedded on the Home dashboard |
+| `media.context.action` | Contextual action on media items |
+
+### Bundled HTML Iframes (`entryPath`)
+
+Point `entryPath` to an HTML file inside your plugin (e.g. `"ui/index.html"`). Include `<link rel="stylesheet" href="/api/v1/plugins/theme.css" />` to inherit Oryven's exact design tokens; Oryven automatically injects `/api/v1/plugins/ui-kit.js` for styled custom dropdowns and iframe auto-resizing.
+
+### Declarative Native UI (`declarativeUi` / `uiSchemaPath`)
+
+Instead of an iframe, a UI extension can declare a native Oryven UI schema (`schemaVersion: 1`) using `page`, `card`, `stack`, `input`, `select`, `toggle`, and `button` nodes with built-in actions (`route`, `saveConfig`, `copy`, `link`). Today, **Watch Providers** uses `declarativeUi` for its region settings page.
+
+### Client Scripts (`clientScripts`)
+
+For advanced browser integrations, plugins may declare `clientScripts` (`id`, `entryPath`, `publicAssets`), gated behind the sensitive `ui.script` permission.

@@ -1,26 +1,28 @@
 # Introduction
 
-**Oryven** is a self-hosted, open-source, multi-user media tracking platform for **Movies, TV Shows, and Anime**.
+**Oryven** is a self-hosted, open-source, multi-user platform for tracking movies, TV shows, and anime. It is built for individuals, families, and small communities who want full ownership of their watch history, ratings, collections, and privacy.
 
-It is designed for people who want a fast, cinema-grade personal archive without handing their watch history over to third-party trackers.
+::: info Documentation Language
+Oryven's web application supports **English** and **Italian** out of the box. This public documentation site is **English-only** for v1.0.0.
+:::
 
-## Core Highlights
+## Key Capabilities
 
-- **Personal Media Archive**: Track movies, TV shows, seasons, and individual episodes with ratings, notes, watchlists, custom collections, unlimited rewatches, and flexible dates (including "unknown date").
-- **Smart Next Up & Calendar**: Automatically surfaces the next unwatched episode for every in-progress series and upcoming air dates in a unified calendar.
-- **Privacy & Multi-User Isolation**: Built on **PostgreSQL Row-Level Security (RLS)** so every user's personal data is isolated by the database engine itself.
-- **Local Community (Opt-In)**: Follow friends on the same instance, share reviews, build collaborative lists, and moderate reports with granular per-section privacy controls.
-- **Plugin System**: Extend Oryven safely with external plugins installed from GitHub repositories or `.zip` bundles, governed by explicit permission approval.
-- **PWA-Ready**: Responsive desktop rail and mobile iOS-style floating dock, installable on iOS, Android, and desktop.
+- **Unified Media Tracking**: Track movies, TV shows, and anime with TMDB and AniList metadata, automatic **Next Up** episode queues, unlimited rewatches, optional watch times (or unknown dates), playback progress, and a `Dropped` status that preserves watch history.
+- **Realtime Without Refresh**: A WebSocket hub backed by a transactional `event_outbox` updates open browser tabs automatically when watches, library items, plugins, or notifications change.
+- **Multi-User Privacy & PostgreSQL RLS**: Every user's personal library, watch history, collections, goals, reminders, API keys, and push subscriptions are isolated at the database layer using PostgreSQL Row-Level Security (15 RLS-enforced tables).
+- **Community & Collaborative Lists**: Granular per-section profile privacy, follow/block/mute controls, reviews, collaborative collections (viewer/editor roles), and built-in moderation & appeals.
+- **Release Calendar & ICS Feeds**: Upcoming episodes and releases in agenda or month view, plus subscribable RFC 5545 `.ics` feeds.
+- **In-App Updates & Audit Logs**: Built-in GitHub release update checks with changelogs (plus optional webhook-triggered auto-updates for non-breaking releases) and complete API mutation + denied-access audit logging.
+- **Core vs. Plugin Separation**: Oryven ships with zero bundled plugins. Core provides generic, permission-gated platform capabilities (custom plugin routes, isolated KV storage, mediated host APIs, domain events, and declarative/iframe UI extensions), while third-party integrations live in external plugins.
+
+## Interface Overview
+
+- **Desktop**: Collapsible left navigation rail grouped into *Tracking* (Home, Discover, Library), *Archive & Insights* (Collections, History, Calendar, Statistics), *Social & Tools* (Community, Plugins & Import), active plugin pages, and Admin Console, paired with a sticky top bar featuring `⌘K` / `Ctrl+K` quick search and **Add a title**.
+- **Mobile & PWA**: Installable Progressive Web App with a 4-item bottom navigation dock (*Home*, *Discover*, *Library*, *More*) and a bottom sheet for secondary sections and active plugins.
 
 ## Next Steps
 
-- Ready to deploy? Head to [Docker Deployment](/guide/docker-deployment).
-- Want to customize settings? See [Configuration (.env)](/guide/configuration).
-- Setting up SSO? Read [OIDC / SSO Setup](/admin/oidc-sso).
-
-## AI Disclosure
-
-::: info Built with AI
-Oryven and its official ecosystem repositories (including this documentation site and official plugins) were designed, developed, and documented with the assistance of **Artificial Intelligence (AI)** tools, under human direction, review, and curation. Community audits, bug reports, and Pull Requests are always welcome!
-:::
+1. [Deploy with Docker Compose](/guide/docker-deployment)
+2. [Configure `.env` variables](/guide/configuration)
+3. [Complete First-Time Setup](/guide/first-setup)

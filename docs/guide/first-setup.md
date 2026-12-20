@@ -1,30 +1,43 @@
 # First-Time Setup
 
-When Oryven starts against a fresh database, it enters the `UNINITIALIZED` state and generates a one-time **Setup Token**.
+When Oryven starts against a fresh database, it enters the **`UNINITIALIZED`** state and protects initial administrator creation with a one-time **Setup Token**.
 
-## 1. Retrieve the Setup Token
+## 1. Retrieve the One-Time Setup Token
 
-Check the `oryven-api` container logs:
+For security, Oryven **never prints the raw setup token to container logs**. Instead, it writes the token to `setup-token.txt` with `0600` permissions inside `ORYVEN_DATA_DIR` (`/var/lib/oryven` in Docker, backed by the `storage-data` volume), and stores only its **SHA-256 hash** in PostgreSQL.
+
+Read the token from the running `oryven_api` container:
 
 ```bash
-docker compose logs oryven-api | grep -i setup
+docker compose -f docker-compose.prod.yml exec oryven_api cat /var/lib/oryven/setup-token.txt
 ```
 
-Only the SHA-256 hash of the setup token is stored in the database; once bootstrap completes, the token is permanently invalidated.
+::: tip Pre-seeding the Setup Token (Automated Deployments)
+You can pre-set `ORYVEN_SETUP_TOKEN` in `.env` (**minimum 24 characters**) before the first boot. Oryven hashes that value into the database and skips creating `setup-token.txt`.
+:::
 
-## 2. Create the Owner Account
+## 2. Create the First Administrator (`OWNER`)
 
-Open your instance URL in a browser. You will be automatically redirected to `/setup`:
+1. Open your Oryven URL in a browser (for example `http://localhost:8080` or `https://oryven.example.com`). You are automatically redirected to `/setup`.
+2. Paste the one-time setup token.
+3. Choose either:
+   - **Local Admin Account** (works out of the box with username, email, and password), or
+   - **OIDC Bootstrap** (available if `OIDC_ISSUER_URL` and `OIDC_CLIENT_ID` are already configured).
+4. Submit the form. Oryven creates the first administrator with the **`OWNER`** role, marks the instance `INITIALIZED`, invalidates the setup token in PostgreSQL, and removes `setup-token.txt`.
 
-1. Paste the **Setup Token**.
-2. Choose either **Local Owner Account** (username, email, password) or **OIDC Bootstrap** if you configured an SSO provider.
-3. Submit — your account is created with the `OWNER` role.
+## 3. Configure Registration Mode
 
-## 3. Recommended Post-Setup Checks
+Open **Admin → Users & Invites** to choose how new users can join your instance. Oryven supports **three** registration modes:
 
-Open **Admin Console** (`/admin`) from the sidebar to configure:
+| Mode | Behavior |
+| --- | --- |
+| `invite_only` *(default)* | New users can only register using a valid, unrevoked, non-expired invite link created by an admin. |
+| `approval_required` | Anyone can submit a registration request, but accounts remain `pending` until an admin approves or declines them. |
+| `open` | Anyone with access to your Oryven URL can create an account and sign in immediately. |
 
-- **Default Instance Language** (`en` or `it`) for new accounts and outgoing emails.
-- **Registration Mode** (`Open`, `Invite Only`, or `Admin Approval Required`) under **Admin → Users**.
-- **Email / SMTP** under **Admin → System** to enable password resets, invite emails, and approval notifications.
-- **Anonymous Telemetry** toggle under **Admin → System**.
+## 4. Recommended Post-Setup Steps
+
+- **Metadata**: Ensure `TMDB_API_KEY` is configured in `.env` so movie and TV search/detail pages load posters, cast, and episode guides.
+- **Email / SMTP**: Configure outgoing email in **Admin → System → Email & Notifications** for password resets and invite links.
+- **Plugins**: Open **Admin → Plugins** to install optional official or community plugins from GitHub or `.zip` archives.
+- **Backups**: Set up regular backups of PostgreSQL and `storage-data` — see [Upgrading, Updates & Backups](/guide/upgrading).

@@ -1,41 +1,39 @@
-# REST API & Personal API Keys
+# REST API & API Keys
 
-Oryven exposes a versioned, OpenAPI 3.1 documented REST API under `/api/v1`.
+Oryven exposes a versioned REST API under `/api/v1` with a live OpenAPI 3.1 specification served directly from your running instance:
 
-## OpenAPI Specification
-
-Every running Oryven instance serves its live OpenAPI schema at:
-
-```
+```text
 GET /api/v1/openapi.json
 ```
 
-## Authentication
+Health & readiness endpoints are served at the root:
 
-### 1. Session Cookie (Browser / PWA)
+- `GET /health`
+- `GET /ready`
 
-Standard browser login sets an `HttpOnly`, `SameSite=Lax` session cookie (`oryven_session`) paired with CSRF origin checks on mutating requests.
+## Authentication & Token Types
 
-### 2. Personal Scoped API Keys (`ory_pat_...`)
+Oryven distinguishes between **three** authentication mechanisms:
 
-For scripts, Home Assistant, n8n, MCP servers, or custom integrations, create a scoped Personal API Key from **Settings → API Keys** (`POST /api/v1/api-keys`).
+| Mechanism | Prefix / Header | Purpose |
+| --- | --- | --- |
+| **Session Cookie** | `oryven_session` (`HttpOnly`) | Browser / PWA interactive sessions. |
+| **Personal API Key** | `ory_pat_…` (`Authorization: Bearer …` or `?token=…` on ICS feeds) | User-scoped automation, calendar subscriptions, and scripts. Created in **Settings → API Keys & Apps** with explicit colon-delimited scopes (e.g. `library:read`, `calendar:read`). |
+| **Plugin Scoped Token** | `oryven_plg_…` | Issued internally to an activated plugin after admin permission approval; revoked on deactivation/uninstall. |
 
-Send it in the `Authorization` header:
+## API Route Groups
 
-```bash
-curl -H "Authorization: Bearer ory_pat_your_token_here" \
-  https://oryven.example.com/api/v1/library
-```
-
-## Key Endpoint Groups
-
-| Prefix | Description |
-| --- | --- |
-| `/api/v1/auth/*` | Local login, registration, OIDC PKCE, sessions, password reset |
-| `/api/v1/library/*` | Personal media library entries, statuses, ratings, watchlists |
-| `/api/v1/activity/*` | Watch logs, rewatches, episode progress, Next Up |
-| `/api/v1/collections/*` | Custom & collaborative collections |
-| `/api/v1/calendar/*` | Upcoming episodes & release calendar |
-| `/api/v1/statistics/*` | Activity heatmap, hours watched, genre & yearly stats |
-| `/api/v1/export/*` | Portable JSON export & restore |
-| `/api/v1/admin/*` | Admin-only user management, invites, SMTP, plugins, and System/Audit Logs |
+| Group | Base Path | Description |
+| --- | --- | --- |
+| **Bootstrap & Auth** | `/api/v1/bootstrap/*`, `/api/v1/auth/*` | One-time setup token bootstrap, local login/register, OIDC login/callback, sessions. |
+| **Users & API Keys** | `/api/v1/users/me/*`, `/api/v1/admin/users/*` | Profile, privacy settings, personal API keys, admin user & invite management. |
+| **Catalog & Discover** | `/api/v1/discover/*`, `/api/v1/catalog/*`, `/api/v1/movies/*`, `/api/v1/tv/*`, `/api/v1/anime/*` | Unified TMDB/AniList search, movie/TV/anime details, season/episode sync. |
+| **Library & Activity** | `/api/v1/library/*`, `/api/v1/activity/*`, `/api/v1/watches/*` | Personal tracking, ratings, notes, append-only watch history, playback progress. |
+| **Collections** | `/api/v1/collections/*` | Private, shared, and collaborative collections with viewer/editor roles. |
+| **Calendar & Reminders** | `/api/v1/calendar/*`, `/api/v1/calendar/feed.ics` | Release schedule, personal reminders, and built-in RFC 5545 ICS feed. |
+| **Statistics & Export** | `/api/v1/statistics/*`, `/api/v1/export/*` | Heatmaps, streaks, viewing goals, portable JSON export & idempotent restore. |
+| **Community & Moderation** | `/api/v1/community/*`, `/api/v1/moderation/*` | Public profiles, follow/block/mute, reviews, comments, reactions, reports & appeals. |
+| **Notifications & Push** | `/api/v1/notifications/*`, `/api/v1/email/*` | In-app notifications, Web Push VAPID subscriptions, preferences, admin SMTP/relay. |
+| **Realtime WebSocket** | `/api/v1/realtime/ws`, `/api/v1/realtime/status` | Live event push to connected browser tabs. |
+| **Plugins & Imports** | `/api/v1/plugins/*`, `/api/v1/admin/plugins/*`, `/api/v1/p/:pluginId/*`, `/api/v1/imports/*` | Plugin registry (`sdkVersion: "0.2.0"`), UI extensions, GitHub OAuth/PAT, update checks, namespaced custom plugin routes, and import jobs. |
+| **Updates & Audit Logs** | `/api/v1/admin/updates/*`, `/api/v1/admin/logs/*` | Core GitHub release checks, changelog cache, webhook update trigger, and searchable audit logs. |
