@@ -17,7 +17,7 @@ SMTP and HTTP email relay credentials are configured in the Admin UI (**Admin â†
 | `ORYVEN_BIND_ADDRESS` | `127.0.0.1` | Host interface bound by `oryven_web`. Change to `0.0.0.0` for LAN access. |
 | `ORYVEN_PORT` | `8080` | Host port exposed by `oryven_web`. |
 | `APP_URL` | `http://localhost:8080` | Canonical public URL of your Oryven instance (used in OIDC callbacks, emails, and invite links). |
-| `CORS_ORIGIN` | `http://localhost:5173` (`http://localhost:8080` in compose) | Allowed browser origin for API CORS headers. Set to match `APP_URL` in production. |
+| `CORS_ORIGIN` | `http://localhost:8080` (`http://localhost:5173` for local Vite dev) | Allowed browser origin for API CORS headers. Matches `APP_URL` in Docker Compose and production. |
 
 ## PostgreSQL & Storage
 
