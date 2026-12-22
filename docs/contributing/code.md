@@ -5,7 +5,7 @@ We welcome bug reports, feature requests, translations, plugins, and code contri
 ## Branching Model
 
 - Open all Pull Requests against **`develop`**.
-- `main` tracks stable releases (`v1.0.0`, etc.); `develop` receives ongoing work for the next minor release.
+- `main` tracks stable releases (`v1.1.0`, etc.); `develop` receives ongoing work for the next minor release.
 - Branch protection on `develop` requires passing CI checks (`Lint, Typecheck, Migrations, RLS & Tests, Build` — including fresh empty-database migration verification — and `Playwright E2E (Web)`).
 
 ## Core vs. Plugin Rule
