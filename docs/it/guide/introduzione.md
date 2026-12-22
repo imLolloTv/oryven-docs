@@ -1,13 +1,14 @@
 # Introduzione
 
-Oryven è un archivio multimediale open source e self-hosted per film, serie TV e anime. Puoi registrare le visioni, organizzare la libreria, creare raccolte e consultare statistiche personali.
+Oryven è un archivio multimediale open source e self-hosted per film, serie TV e anime. Puoi registrare le visioni, organizzare la libreria, creare raccolte, seguire nuove uscite e consultare statistiche personali.
 
-L'applicazione supporta più utenti, autenticazione locale o OIDC, PostgreSQL con Row-Level Security e plugin isolati. I dati restano nell'istanza che gestisci.
+L'applicazione supporta più utenti con account personali isolati da PostgreSQL Row-Level Security, autenticazione locale o OIDC, plugin indipendenti e interfaccia installabile come PWA. I dati restano nell'istanza che gestisci.
 
-## Inizia
+## Contenuti della documentazione
 
-1. Avvia Oryven con [Docker Compose](./installazione-docker).
-2. Completa la [configurazione iniziale](./primo-avvio) e crea l'account amministratore.
-3. Consulta la [configurazione](./configurazione) per le variabili disponibili.
+- **Installazione e gestione**: [Docker](./installazione-docker), [configurazione](./configurazione), [primo avvio](./primo-avvio), [aggiornamenti e backup](./aggiornamenti).
+- **Funzionalità**: [community e privacy](./community), [calendario](./calendario-ics), [importazioni](./importazioni), [notifiche PWA](./notifiche-pwa).
+- **Amministrazione**: account, sicurezza, OIDC/SSO, email, audit e telemetria nel menu laterale.
+- **Plugin e riferimento**: architettura plugin, API REST e schema dei dati.
 
-Per dettagli non ancora tradotti, usa la [documentazione completa in inglese](/guide/introduction).
+Per iniziare, avvia Oryven con [Docker Compose](./installazione-docker) e completa il [primo avvio](./primo-avvio).
