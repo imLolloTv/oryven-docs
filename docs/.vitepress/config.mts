@@ -132,7 +132,10 @@ export default defineConfig({
       themeConfig: {
         nav: [
           { text: "Guida", link: "/it/guide/introduzione" },
+          { text: "Amministrazione", link: "/it/admin/utenti-e-inviti" },
           { text: "Plugin", link: "/it/plugins/panoramica" },
+          { text: "API e architettura", link: "/it/reference/api" },
+          { text: "Contribuire", link: "/it/contributing/docs" },
         ],
         sidebar: [
           { text: "Per iniziare", items: [
@@ -142,10 +145,32 @@ export default defineConfig({
             { text: "Configurazione iniziale", link: "/it/guide/primo-avvio" },
             { text: "Aggiornamenti e backup", link: "/it/guide/aggiornamenti" },
           ]},
+          { text: "Uso e funzionalità", items: [
+            { text: "Community, privacy e moderazione", link: "/it/guide/community" },
+            { text: "Calendario e feed ICS", link: "/it/guide/calendario-ics" },
+            { text: "Importazioni e backup portabili", link: "/it/guide/importazioni" },
+            { text: "Notifiche push e PWA", link: "/it/guide/notifiche-pwa" },
+          ]},
+          { text: "Amministrazione", items: [
+            { text: "Utenti, ruoli e inviti", link: "/it/admin/utenti-e-inviti" },
+            { text: "Sicurezza", link: "/it/admin/sicurezza" },
+            { text: "OIDC / SSO", link: "/it/admin/oidc-sso" },
+            { text: "Email e SMTP", link: "/it/admin/email-smtp" },
+            { text: "Log di sistema e audit", link: "/it/admin/log-audit" },
+            { text: "Telemetria anonima", link: "/it/admin/telemetria" },
+          ]},
           { text: "Plugin", items: [
             { text: "Architettura", link: "/it/plugins/panoramica" },
             { text: "Plugin ufficiali", link: "/it/plugins/ufficiali" },
             { text: "Sviluppare un plugin", link: "/it/plugins/sviluppo" },
+          ]},
+          { text: "Riferimento", items: [
+            { text: "API REST e chiavi API", link: "/it/reference/api" },
+            { text: "Architettura e RLS", link: "/it/reference/architettura" },
+          ]},
+          { text: "Contribuire", items: [
+            { text: "Documentazione", link: "/it/contributing/docs" },
+            { text: "Codice", link: "/it/contributing/codice" },
           ]},
         ],
         editLink: {
