@@ -1,26 +1,119 @@
 :root {
-  --vp-c-brand-1: #3b82f6;
-  --vp-c-brand-2: #60a5fa;
-  --vp-c-brand-3: #2563eb;
-  --vp-c-brand-soft: rgba(59, 130, 246, 0.16);
+  --vp-font-family-base:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --vp-font-family-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --oryven-font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  /* Light mode: warm archival paper + high-contrast ochre amber */
+  --vp-c-bg: #f8f5ef;
+  --vp-c-bg-alt: #f0ebe1;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eee8dc;
+  --vp-c-divider: rgba(26, 24, 21, 0.1);
+  --vp-c-border: rgba(26, 24, 21, 0.14);
+  --vp-c-text-1: #1a1815;
+  --vp-c-text-2: #575046;
+  --vp-c-text-3: #7c7468;
+
+  --vp-c-brand-1: #a86b04;
+  --vp-c-brand-2: #8c5802;
+  --vp-c-brand-3: #b87708;
+  --vp-c-brand-soft: rgba(184, 119, 8, 0.12);
+
+  --vp-button-brand-bg: #1a1815;
+  --vp-button-brand-text: #f8f5ef;
+  --vp-button-brand-hover-bg: #322d27;
+  --vp-button-brand-hover-text: #ffffff;
+
+  --vp-code-block-bg: #efe9dd;
 }
 
 .dark {
-  --vp-c-bg: #0e0e10;
-  --vp-c-bg-alt: #141417;
-  --vp-c-bg-elv: #18181b;
-  --vp-c-bg-soft: #18181b;
-  --vp-c-divider: rgba(244, 244, 245, 0.09);
-  --vp-c-border: rgba(244, 244, 245, 0.12);
-  --vp-c-text-1: #f4f4f5;
-  --vp-c-text-2: #a1a1aa;
-  --vp-c-text-3: #8e8e98;
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(135deg, #f4f4f5 20%, #60a5fa 100%);
-  --vp-home-hero-image-background-image: radial-gradient(
-    circle,
-    rgba(59, 130, 246, 0.28) 0%,
-    rgba(59, 130, 246, 0) 70%
-  );
-  --vp-home-hero-image-filter: blur(48px);
+  /* Dark mode: projection-room warm obsidian + 35mm amber */
+  --vp-c-bg: #0b0a09;
+  --vp-c-bg-alt: #131210;
+  --vp-c-bg-elv: #191714;
+  --vp-c-bg-soft: #191714;
+  --vp-c-divider: rgba(242, 237, 228, 0.09);
+  --vp-c-border: rgba(242, 237, 228, 0.13);
+  --vp-c-text-1: #f2ede4;
+  --vp-c-text-2: #a8a093;
+  --vp-c-text-3: #787166;
+
+  --vp-c-brand-1: #e5a00d;
+  --vp-c-brand-2: #f2b632;
+  --vp-c-brand-3: #cf8c08;
+  --vp-c-brand-soft: rgba(229, 160, 13, 0.14);
+
+  --vp-button-brand-bg: #e5a00d;
+  --vp-button-brand-text: #0b0a09;
+  --vp-button-brand-hover-bg: #f2b632;
+  --vp-button-brand-hover-text: #0b0a09;
+
+  --vp-code-block-bg: #131210;
+}
+
+::selection {
+  background-color: rgba(229, 160, 13, 0.28);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 160, 147, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 160, 13, 0.45);
+}
+
+/* Editorial reading typography for documentation pages */
+.vp-doc h1 {
+  font-family: var(--oryven-font-display);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 3.6vw, 2.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h2 {
+  letter-spacing: -0.015em;
+  border-top-color: var(--vp-c-divider);
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.72;
+}
+
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.vp-doc .custom-block {
+  border-radius: 10px;
+}
+
+/* Cleaner navbar & sidebar hairlines */
+.VPNavBar.has-sidebar .content-body,
+.VPNavBar:not(.home.top) .content-body {
+  background-color: var(--vp-c-bg);
+}
+
+.VPSidebarItem.is-active > .item .link > .text {
+  font-weight: 600;
 }

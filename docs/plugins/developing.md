@@ -81,7 +81,7 @@ Every plugin must include `oryven-plugin.json` at the root of the repository or 
 
 ## Permissions (`PLUGIN_PERMISSIONS`)
 
-All permissions use **dot-notation**. Oryven defines **21 permissions**, of which **9 are sensitive** (flagged with a warning badge in **Admin → Plugins**):
+All permissions use **dot-notation**. Oryven defines **22 permissions**, of which **10 are sensitive** (flagged with a warning badge in **Admin → Plugins**):
 
 | Permission | Sensitive | Description |
 | --- | --- | --- |
@@ -106,6 +106,7 @@ All permissions use **dot-notation**. Oryven defines **21 permissions**, of whic
 | `notifications.write` | **Yes** | Create in-app notifications for users. |
 | `ui.register` | No | Add pages, settings panels, or media detail sections inside Oryven. |
 | `ui.script` | **Yes** | Load custom JavaScript bundles in the browser (requires explicit admin review). |
+| `auth.session` | **Yes** | Inspect reverse-proxy/SSO request headers, resolve or provision external identities, bind them to existing accounts, and establish Oryven sessions. |
 
 ## Configuration & Secrets (`configSchema`)
 
@@ -134,8 +135,19 @@ Route handlers receive `(req, ctx)` where `ctx` exposes:
 - `ctx.storage` (`get`, `set`, `delete`, `list` with `"global"` or `"user"` scope; requires `storage.read` / `storage.write`)
 - `ctx.data` (`getCalendarItems`, `getLibrary`, `getActivity`, `getCollections`)
 - `ctx.tmdb` (`isConfigured()`, `get(path, params)` — requires `tmdb.read`, injects the instance's `TMDB_API_KEY` server-side)
+- `ctx.auth` (`resolveOrProvisionIdentity(input)`, `bindIdentityToCurrentUser(input)`, `getCurrentIdentityStatus(issuerSuffix?)`, `unbindIdentityFromCurrentUser(issuerSuffix?)` — requires `auth.session`)
 - `ctx.fetch(url, init)` — requires `network.fetch` and enforces `allowedDomains` + SSRF blocking
 - `ctx.events.emit(type, payload, targetUserId)` — requires `events.emit`
+
+### External Authentication & Session Plugins (`auth.session`)
+
+Plugins with the sensitive `auth.session` permission approved by an administrator can implement external/reverse-proxy authentication providers (such as reverse-proxy identity headers or custom SSO gateways) without modifying Oryven Core:
+
+- **Sanitized Request Headers**: When `auth.session` is approved, `req.headers` includes incoming non-credential HTTP headers (such as `remote-user-id`, `remote-email`, or custom proxy verification headers). `cookie`, `authorization`, and `proxy-authorization` are always stripped.
+- **Scoped Identity Isolation**: External identities are stored in `user_identities` under a host-enforced issuer namespace (`plugin:<pluginId>` or `plugin:<pluginId>:<issuerSuffix>`), preventing plugins from colliding with OIDC issuers or other plugins.
+- **Safe Email Matching**: `ctx.auth.resolveOrProvisionIdentity(...)` defaults to `autoLinkByEmail: false`, returning `{ status: "binding_required", existingEmail }` when an email matches an existing local account so the user can explicitly sign in and call `ctx.auth.bindIdentityToCurrentUser(...)`.
+- **Host-Managed Session Cookies**: When `resolveOrProvisionIdentity(...)` succeeds, Oryven Core creates the hashed session record and attaches the `HttpOnly` session cookie to the HTTP response — plugins never handle raw session tokens.
+- **Browser Auth Sync Events**: Client scripts (`ui.script`) can dispatch `window.dispatchEvent(new CustomEvent("oryven:auth-changed"))` to refresh the SPA authentication state after establishing a session, and listen for `oryven:auth-logout` to respect explicit user sign-outs.
 
 ## Core Domain Events & Scheduled Jobs
 

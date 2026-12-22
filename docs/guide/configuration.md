@@ -10,14 +10,14 @@ SMTP and HTTP email relay credentials are configured in the Admin UI (**Admin â†
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `ORYVEN_VERSION` | `1.0.0` | Docker image tag to pull from GHCR (`1.0.0`, `latest`, or `develop`). |
-| `APP_VERSION` | `1.0.0` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
+| `ORYVEN_VERSION` | `1.1.0` | Docker image tag to pull from GHCR (`1.1.0`, `latest`, or `develop`). |
+| `APP_VERSION` | `1.1.0` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
 | `NODE_ENV` | `development` (`production` in compose) | Runtime environment (`development`, `test`, `production`). |
 | `LOG_LEVEL` | `info` | Structured log verbosity (`debug`, `info`, `warn`, `error`). |
 | `ORYVEN_BIND_ADDRESS` | `127.0.0.1` | Host interface bound by `oryven_web`. Change to `0.0.0.0` for LAN access. |
 | `ORYVEN_PORT` | `8080` | Host port exposed by `oryven_web`. |
 | `APP_URL` | `http://localhost:8080` | Canonical public URL of your Oryven instance (used in OIDC callbacks, emails, and invite links). |
-| `CORS_ORIGIN` | `http://localhost:5173` (`http://localhost:8080` in compose) | Allowed browser origin for API CORS headers. Set to match `APP_URL` in production. |
+| `CORS_ORIGIN` | `http://localhost:8080` (`http://localhost:5173` for local Vite dev) | Allowed browser origin for API CORS headers. Matches `APP_URL` in Docker Compose and production. |
 
 ## PostgreSQL & Storage
 

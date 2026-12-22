@@ -21,9 +21,10 @@ Install plugins from **Admin → Plugins** using either:
 
 During installation:
 
-1. Oryven validates the manifest strictly against `@oryven/plugin-sdk` and warns the admin if any unknown fields were ignored.
-2. Plugins start in an inactive state until an administrator reviews the requested permissions (with explicit warning badges on the **9 sensitive permissions**) and clicks **Approve & Activate**.
-3. For GitHub-installed plugins, Oryven checks for updates automatically, shows a notification badge on **Admin**, and displays the plugin's changelog (from `CHANGELOG.md`, manifest, or GitHub Releases) **before** applying an update, along with a direct link to the repository.
+1. For GitHub URLs without an explicit branch or tag, Oryven automatically resolves the repository's default ref or latest release tag before downloading the bundle.
+2. Oryven validates the manifest strictly against `@oryven/plugin-sdk`, verifies that all declared bundle files (`routes`, `uiExtensions`, `clientScripts`, `eventHandler`) exist in the package, and blocks installation if the archive contains zero bundled files (`bundledFiles: 0`).
+3. Plugins start in an inactive state until an administrator reviews the requested permissions (with explicit warning badges on the **9 sensitive permissions**) and clicks **Approve & Activate**.
+4. For GitHub-installed plugins, Oryven checks for updates automatically, shows a notification badge on **Admin**, and displays the plugin's changelog (from `CHANGELOG.md`, manifest, or GitHub Releases) **before** applying an update, along with a direct link to the repository.
 
 ## Trust Model
 

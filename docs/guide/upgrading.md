@@ -71,7 +71,7 @@ Administrators can monitor and trigger Oryven core updates from **Admin → Syst
 ## Manual Docker Compose Upgrade
 
 1. Take a full backup (above).
-2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.0.0`).
+2. Update `ORYVEN_VERSION` in `.env` (for example `ORYVEN_VERSION=1.1.0`).
 3. Pull the new images and recreate the stack:
 
 ```bash
@@ -80,6 +80,8 @@ docker compose -f docker-compose.prod.yml up -d
 ```
 
 `oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start.
+
+Oryven v1.1.0 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
 
 ## Plugin Updates
 

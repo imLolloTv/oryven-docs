@@ -19,7 +19,7 @@ Oryven enforces a strict key allowlist before sending any heartbeat. Only these 
 {
   "schemaVersion": 1,
   "instanceId": "randomly-generated-anonymous-uuid",
-  "appVersion": "1.0.0",
+  "appVersion": "1.1.0",
   "activeMediaTypes": ["movie", "tv_show"],
   "timestamp": "2026-12-20T12:00:00.000Z"
 }
