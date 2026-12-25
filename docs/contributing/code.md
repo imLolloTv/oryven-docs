@@ -47,6 +47,14 @@ bun run test
 bun run build
 ```
 
-## Internationalization (i18n)
+## Internationalization (i18n) & Language Packs
 
-Oryven's web interface ships with complete **English (`en`)** and **Italian (`it`)** translations in `apps/web/src/i18n/`. Run `bun run i18n:check` to keep translation keys in sync across locales.
+Oryven's web interface ships with lazy-loaded **English (`en`)** and **Italian (`it`)** dictionaries in `apps/web/src/i18n/`, using `Intl` formatting for dates, numbers, and plurals (`Intl.PluralRules`) plus localized API error formatting (`formatApiError`). Run `bun run i18n:check` to keep translation keys in sync across built-in locales.
+
+Additional languages can also be packaged as **data-only Community Language Pack plugins** without modifying core — generate a starter dictionary with:
+
+```bash
+bun scripts/generate-language-pack.ts --locale fr --out ./locales/fr.json
+```
+
+See [Localized Manifests & Community Language Packs](/plugins/developing#localized-manifests-community-language-packs) for details.

@@ -3,7 +3,7 @@
 This documentation site is open source and lives in the [`imLolloTv/oryven-docs`](https://github.com/imLolloTv/oryven-docs) GitHub repository.
 
 ::: info Language Policy
-The documentation site is available in English and Italian. When updating a page, update both language versions where available; technical identifiers, commands, and API names should remain unchanged.
+English is the canonical language for Oryven documentation. Keep technical identifiers, CLI commands, environment variables, and API paths exact.
 :::
 
 ## Quick Edit in Your Browser

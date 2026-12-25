@@ -1,10 +1,14 @@
 # Release Calendar & ICS Feeds
 
-Oryven tracks upcoming episodes for your ongoing TV shows and anime, as well as upcoming movie releases, in the built-in **Calendar** section (available in both **Agenda** and **Month** views, plus personal **Reminders**).
+Oryven tracks upcoming episodes for your ongoing TV shows and anime, as well as upcoming movie releases, in the built-in **Calendar** section (available in both **Agenda** and **Month** views, plus personal **Reminders**):
+
+- **Ignored & Watched Filtering**: Episodes and seasons you have marked as **ignored** (as well as already-watched episodes) are automatically excluded from upcoming calendar entries, **Next Up**, TV completion denominators, and `completedSeasons` statistics.
+- **Locale-Aware Formatting**: Dates, weekdays, month headers, and localized movie/episode titles automatically follow your active language via `Intl` formatting.
+- **Validated Date Ranges**: Calendar API queries validate requested `from`/`to` date windows to prevent unbounded queries.
 
 ## Subscribing from External Calendar Apps (Official Plugin)
 
-Subscribable RFC 5545 `.ics` feeds for **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, and **Nextcloud** are provided exclusively by the official **ICS Calendar** plugin ([`imLolloTv/oryven-plugin-ics-calendar`](https://github.com/imLolloTv/oryven-plugin-ics-calendar)).
+Subscribable RFC 5545 `.ics` feeds for **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, and **Nextcloud** are provided exclusively by the official **ICS Calendar** plugin ([`imLolloTv/oryven-plugin-ics-calendar`](https://github.com/imLolloTv/oryven-plugin-ics-calendar)), which uses `ctx.locale` and `ctx.data.getCalendarItems()` for localized titles.
 
 ::: warning Upgrading from `v1.0.0-rc.1` / `v1.0.0-rc.2`
 The legacy core endpoint `GET /api/v1/calendar/feed.ics` was removed in `v1.0.0` (returns `410 Gone`). Install the official **ICS Calendar** plugin and update your calendar subscription URL to `/api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=ory_pat_…`.

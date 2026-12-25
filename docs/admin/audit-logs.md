@@ -19,7 +19,7 @@ Logs are classified into **14 categories**:
 | `auth` | Sign-ins, logouts, registrations, OIDC callbacks, password resets |
 | `users` | User profile updates, role changes, activations/deactivations, API keys |
 | `invites` | Registration invite creation, redemption, and revocation |
-| `instance` | Instance settings, telemetry toggle, core updates |
+| `instance` | Instance settings, default locale, legal/system config, core updates |
 | `email` | SMTP / HTTP relay configuration and test sends |
 | `plugins` | Plugin install, activation, deactivation, update, uninstall, GitHub OAuth/PAT |
 | `moderation` | Reports, moderation actions, and appeals |

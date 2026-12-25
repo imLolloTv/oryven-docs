@@ -88,7 +88,7 @@ const sections = computed(() => isItalian.value ? [
       { label: "Community & Privacy", href: "/guide/community", note: "Per-section visibility, blocks, and moderation" },
       { label: "Release Calendar & ICS", href: "/guide/calendar-ics", note: "RFC 5545 feeds via the official ICS plugin" },
       { label: "Imports & Portable Backups", href: "/guide/imports", note: "v1.0 JSON export/restore and importers" },
-      { label: "Push Notifications & PWA", href: "/guide/notifications-pwa", note: "Web Push VAPID setup and installable client" },
+      { label: "Notifications & PWA", href: "/guide/notifications-pwa", note: "In-app inbox, Web Push VAPID, and installable PWA" },
     ],
   },
   {
@@ -100,7 +100,7 @@ const sections = computed(() => isItalian.value ? [
       { label: "OIDC / SSO Setup", href: "/admin/oidc-sso", note: "PKCE identity binding alongside local accounts" },
       { label: "Email & SMTP", href: "/admin/email-smtp", note: "Transactional invites and notifications" },
       { label: "System & Audit Logs", href: "/admin/audit-logs", note: "Global mutation and denied-access trail" },
-      { label: "Anonymous Telemetry", href: "/admin/telemetry", note: "Opt-out heartbeat specification" },
+      { label: "Privacy, Legal & Sub-Processors", href: "/admin/privacy-and-legal", note: "Zero telemetry, /legal notices, and sub-processors" },
     ],
   },
   {
@@ -111,7 +111,7 @@ const sections = computed(() => isItalian.value ? [
       { label: "Official Plugins", href: "/plugins/official-plugins", note: "Discord, Watch Providers, ICS Calendar, Wrapped" },
       { label: "Building a Plugin", href: "/plugins/developing", note: "TypeScript Plugin SDK 0.2.0 guide" },
       { label: "REST API & API Keys", href: "/reference/api", note: "OpenAPI 3.1 endpoints and scoped tokens" },
-      { label: "Architecture & RLS", href: "/reference/architecture", note: "Monorepo layout and 15 RLS-enforced tables" },
+      { label: "Architecture & RLS", href: "/reference/architecture", note: "Monorepo layout and 18 RLS-enforced tables" },
     ],
   },
 ]);
@@ -162,7 +162,7 @@ const sections = computed(() => isItalian.value ? [
         </div>
         <div>
           <dt>{{ isItalian ? "Isolamento" : "Isolation" }}</dt>
-          <dd>15 PostgreSQL RLS tables</dd>
+          <dd>18 PostgreSQL RLS tables</dd>
         </div>
         <div>
           <dt>Plugin SDK</dt>

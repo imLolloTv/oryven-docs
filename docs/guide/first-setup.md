@@ -37,6 +37,8 @@ Open **Admin → Users & Invites** to choose how new users can join your instanc
 
 ## 4. Recommended Post-Setup Steps
 
+- **Legal & Privacy**: Set `LEGAL_CONTROLLER_NAME` and `LEGAL_CONTACT_EMAIL` in `.env` so the `/legal` Privacy Policy and Terms of Use page identifies your instance operator.
+- **Default Language**: Choose the instance's default language in **Admin → System** (supports built-in locales and any active [Community Language Packs](/plugins/developing#localized-manifests-community-language-packs)).
 - **Metadata**: Ensure `TMDB_API_KEY` is configured in `.env` so movie and TV search/detail pages load posters, cast, and episode guides.
 - **Email / SMTP**: Configure outgoing email in **Admin → System → Email & Notifications** for password resets and invite links.
 - **Plugins**: Open **Admin → Plugins** to install optional official or community plugins from GitHub or `.zip` archives.

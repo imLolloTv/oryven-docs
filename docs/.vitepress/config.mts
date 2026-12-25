@@ -61,7 +61,7 @@ export default defineConfig({
           { text: "OIDC / SSO Setup", link: "/admin/oidc-sso" },
           { text: "Email & SMTP", link: "/admin/email-smtp" },
           { text: "System & Audit Logs", link: "/admin/audit-logs" },
-          { text: "Anonymous Telemetry", link: "/admin/telemetry" },
+          { text: "Privacy, Legal & Sub-Processors", link: "/admin/privacy-and-legal" },
         ],
       },
       {
