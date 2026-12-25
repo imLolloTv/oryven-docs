@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { useData } from "vitepress";
-
-const { lang } = useData();
-const isItalian = computed(() => lang.value === "it-IT");
+import { ref } from "vue";
 
 const copied = ref(false);
 
@@ -24,52 +20,7 @@ async function copyDocker() {
   }
 }
 
-const sections = computed(() => isItalian.value ? [
-  {
-    title: "Installazione e gestione",
-    summary: "Avvia l'istanza con Docker Compose, configura l'ambiente e gestisci gli aggiornamenti.",
-    links: [
-      { label: "Introduzione", href: "/it/guide/introduzione", note: "Funzioni e struttura di Oryven" },
-      { label: "Installazione Docker", href: "/it/guide/installazione-docker", note: "Stack di produzione e reverse proxy" },
-      { label: "Configurazione (.env)", href: "/it/guide/configurazione", note: "Database, TMDB/AniList, accesso e origini" },
-      { label: "Primo avvio", href: "/it/guide/primo-avvio", note: "Configurazione iniziale protetta" },
-      { label: "Aggiornamenti e backup", href: "/it/guide/aggiornamenti", note: "Release, backup e ripristino" },
-    ],
-  },
-  {
-    title: "Uso e funzionalità",
-    summary: "Librerie personali, calendario delle uscite, privacy community ed esportazione dei dati.",
-    links: [
-      { label: "Community e privacy", href: "/it/guide/community", note: "Visibilità, blocchi e moderazione" },
-      { label: "Calendario e feed ICS", href: "/it/guide/calendario-ics", note: "Feed RFC 5545 tramite plugin ufficiale" },
-      { label: "Importazioni e backup portabili", href: "/it/guide/importazioni", note: "Export JSON e importazioni plugin" },
-      { label: "Notifiche push e PWA", href: "/it/guide/notifiche-pwa", note: "VAPID e installazione dell'app" },
-    ],
-  },
-  {
-    title: "Amministrazione e sicurezza",
-    summary: "Controllo degli accessi, provider di identità, email e isolamento dei dati.",
-    links: [
-      { label: "Utenti, ruoli e inviti", href: "/it/admin/utenti-e-inviti", note: "Registrazioni aperte, su invito o approvate" },
-      { label: "Buone pratiche di sicurezza", href: "/it/admin/sicurezza", note: "Hardening, proxy e PostgreSQL RLS" },
-      { label: "Configurazione OIDC / SSO", href: "/it/admin/oidc-sso", note: "PKCE insieme agli account locali" },
-      { label: "Email e SMTP", href: "/it/admin/email-smtp", note: "Inviti, notifiche e relay" },
-      { label: "Log di sistema e audit", href: "/it/admin/log-audit", note: "Mutazioni e accessi negati" },
-      { label: "Telemetria anonima", href: "/it/admin/telemetria", note: "Dati inviati e disattivazione" },
-    ],
-  },
-  {
-    title: "Plugin e riferimenti",
-    summary: "Plugin isolati, API REST e architettura della piattaforma.",
-    links: [
-      { label: "Architettura dei plugin", href: "/it/plugins/panoramica", note: "Manifest, permessi e runtime isolato" },
-      { label: "Plugin ufficiali", href: "/it/plugins/ufficiali", note: "Discord, ICS Calendar e altre integrazioni" },
-      { label: "Sviluppare un plugin", href: "/it/plugins/sviluppo", note: "Guida al Plugin SDK TypeScript 0.2.0" },
-      { label: "API REST e chiavi API", href: "/it/reference/api", note: "OpenAPI 3.1 e token con scope" },
-      { label: "Architettura e RLS", href: "/it/reference/architettura", note: "Monorepo e tabelle isolate" },
-    ],
-  },
-] : [
+const sections = [
   {
     title: "Deploy & Operate",
     summary: "Bring an instance online with Docker Compose, configure environment variables, and manage upgrades.",
@@ -114,7 +65,7 @@ const sections = computed(() => isItalian.value ? [
       { label: "Architecture & RLS", href: "/reference/architecture", note: "Monorepo layout and 18 RLS-enforced tables" },
     ],
   },
-]);
+];
 </script>
 
 <template>
@@ -123,21 +74,20 @@ const sections = computed(() => isItalian.value ? [
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 class="hero-title">
-            Oryven <span class="hero-italic">{{ isItalian ? "Manuale" : "Manual" }}</span>
+            <span class="notranslate" translate="no">Oryven</span> <span class="hero-italic">Manual</span>
           </h1>
           <p class="hero-lead">
-            {{ isItalian
-              ? "Guida all'installazione, all'amministrazione e ai plugin di Oryven: archivio multimediale open source e self-hosted con isolamento PostgreSQL Row-Level Security."
-              : "Deployment, administration, and plugin reference for Oryven — an open-source, self-hosted media archive backed by PostgreSQL Row-Level Security." }}
+            Deployment, administration, and plugin reference for Oryven — an open-source, self-hosted media archive backed by PostgreSQL Row-Level Security.
           </p>
           <div class="hero-actions">
-            <a :href="isItalian ? '/it/guide/introduzione' : '/guide/introduction'" class="btn-primary">{{ isItalian ? "Apri la guida" : "Read the Guide" }}</a>
-            <a :href="isItalian ? '/it/guide/installazione-docker' : '/guide/docker-deployment'" class="btn-secondary">{{ isItalian ? "Installazione Docker" : "Docker Deployment" }}</a>
+            <a href="/guide/introduction" class="btn-primary">Read the Guide</a>
+            <a href="/guide/docker-deployment" class="btn-secondary">Docker Deployment</a>
             <a
               href="https://github.com/imLolloTv/oryven"
               target="_blank"
               rel="noreferrer"
-              class="btn-link"
+              class="btn-link notranslate"
+              translate="no"
             >
               GitHub ↗
             </a>
@@ -146,36 +96,36 @@ const sections = computed(() => isItalian.value ? [
 
         <div class="hero-terminal">
           <div class="terminal-bar">
-            <span class="terminal-label">{{ isItalian ? "avvio rapido · docker compose" : "quickstart · docker compose" }}</span>
+            <span class="terminal-label notranslate" translate="no">quickstart · docker compose</span>
             <button type="button" class="copy-btn" @click="copyDocker">
-              {{ copied ? (isItalian ? "Copiato" : "Copied") : isItalian ? "Copia" : "Copy" }}
+              {{ copied ? "Copied" : "Copy" }}
             </button>
           </div>
-          <pre class="terminal-code"><code>{{ dockerSnippet }}</code></pre>
+          <pre class="terminal-code notranslate" translate="no"><code>{{ dockerSnippet }}</code></pre>
         </div>
       </div>
 
       <dl class="spec-strip">
         <div>
-          <dt>{{ isItalian ? "Versione" : "Release" }}</dt>
-          <dd>v1.1.0</dd>
+          <dt>Release</dt>
+          <dd class="notranslate" translate="no">v1.1.0</dd>
         </div>
         <div>
-          <dt>{{ isItalian ? "Isolamento" : "Isolation" }}</dt>
+          <dt>Isolation</dt>
           <dd>18 PostgreSQL RLS tables</dd>
         </div>
         <div>
-          <dt>Plugin SDK</dt>
-          <dd>0.2.0 (Apache-2.0)</dd>
+          <dt class="notranslate" translate="no">Plugin SDK</dt>
+          <dd class="notranslate" translate="no">0.2.0 (Apache-2.0)</dd>
         </div>
         <div>
-          <dt>{{ isItalian ? "Licenza core" : "Core License" }}</dt>
-          <dd>AGPL-3.0-only</dd>
+          <dt>Core License</dt>
+          <dd class="notranslate" translate="no">AGPL-3.0-only</dd>
         </div>
       </dl>
     </section>
 
-    <section class="index-band" :aria-label="isItalian ? 'Indice della documentazione' : 'Documentation Index'">
+    <section class="index-band" aria-label="Documentation Index">
       <div class="index-grid">
         <div v-for="section in sections" :key="section.title" class="index-group">
           <h2 class="group-title">{{ section.title }}</h2>
