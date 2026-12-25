@@ -9,10 +9,10 @@ The production `docker-compose.prod.yml` defines five services on an internal br
 | Service / Container | Image | Purpose |
 | --- | --- | --- |
 | `oryven_postgres` | `postgres:18-alpine` | Primary PostgreSQL 18 database (`postgres-data` volume) |
-| `oryven_migrate` | `ghcr.io/imlollotv/oryven-api:${ORYVEN_VERSION:-1.1.0}` | One-shot migration runner (`bun ./dist/migrate.js`); runs before API and worker start |
-| `oryven_api` | `ghcr.io/imlollotv/oryven-api:${ORYVEN_VERSION:-1.1.0}` | Hono REST + WebSocket API server (`storage-data` mounted at `/var/lib/oryven`) |
-| `oryven_worker` | `ghcr.io/imlollotv/oryven-worker:${ORYVEN_VERSION:-1.1.0}` | Background worker for outbox events, plugin jobs, and notifications |
-| `oryven_web` | `ghcr.io/imlollotv/oryven-web:${ORYVEN_VERSION:-1.1.0}` | Nginx static frontend + reverse proxy to `oryven_api` |
+| `oryven_migrate` | `ghcr.io/imlollotv/oryven-api:${ORYVEN_VERSION:-1.2.0}` | One-shot migration runner (`bun ./dist/migrate.js`); runs before API and worker start |
+| `oryven_api` | `ghcr.io/imlollotv/oryven-api:${ORYVEN_VERSION:-1.2.0}` | Hono REST + WebSocket API server (`storage-data` mounted at `/var/lib/oryven`) |
+| `oryven_worker` | `ghcr.io/imlollotv/oryven-worker:${ORYVEN_VERSION:-1.2.0}` | Background worker for outbox events, plugin jobs, and notifications |
+| `oryven_web` | `ghcr.io/imlollotv/oryven-web:${ORYVEN_VERSION:-1.2.0}` | Nginx static frontend + reverse proxy to `oryven_api` |
 
 ::: info Database Migrations
 Database migrations run exclusively in the dedicated one-shot `oryven_migrate` container using the owner credentials (`POSTGRES_USER`), **not** on API startup. Both `oryven_api` and `oryven_worker` depend on `oryven_migrate` (`condition: service_completed_successfully`) and connect using the non-superuser `POSTGRES_APP_USER` role that enforces PostgreSQL Row-Level Security.
@@ -30,7 +30,7 @@ cp .env.example .env
 ```
 
 2. Edit `.env` and set at least:
-   - `ORYVEN_VERSION=1.1.0` (or `latest`)
+   - `ORYVEN_VERSION=1.2.0` (or `latest`)
    - `POSTGRES_PASSWORD` and `POSTGRES_APP_PASSWORD` (strong random passwords)
    - `APP_URL` and `CORS_ORIGIN` (e.g. `https://oryven.example.com`)
    - `TMDB_API_KEY` (optional, recommended for movie/TV search and metadata)

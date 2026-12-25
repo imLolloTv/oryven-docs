@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
         <span class="option-short">{{ lang.short }}</span>
       </button>
       <div class="translate-footnote">
-        Google Translate · Code stays in EN
+        Powered by Google Translate · Code stays in EN
       </div>
     </div>
   </div>
@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
   <div v-else class="oryven-translate-screen notranslate" translate="no">
     <div class="screen-header">
       <span class="screen-title">Translate</span>
-      <span class="screen-note">Code stays in EN</span>
+      <span class="screen-note">Powered by Google Translate · Code in EN</span>
     </div>
     <div class="screen-grid">
       <button

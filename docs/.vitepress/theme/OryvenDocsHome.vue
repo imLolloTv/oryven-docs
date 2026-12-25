@@ -108,7 +108,7 @@ const sections = [
       <dl class="spec-strip">
         <div>
           <dt>Release</dt>
-          <dd class="notranslate" translate="no">v1.1.0</dd>
+          <dd class="notranslate" translate="no">v1.2.0</dd>
         </div>
         <div>
           <dt>Isolation</dt>

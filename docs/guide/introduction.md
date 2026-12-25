@@ -2,8 +2,8 @@
 
 **Oryven** is a self-hosted, open-source, multi-user platform for tracking movies, TV shows, and anime. It is built for individuals, families, and small communities who want full ownership of their watch history, ratings, collections, and privacy.
 
-::: info Documentation Language
-Oryven's web application ships with **English** and **Italian** built in and supports additional **Community Language Packs** as data-only plugins. This documentation is maintained in English as the canonical reference.
+::: info Documentation Language & Translation
+Oryven's web application ships with **English** and **Italian** built in and supports additional **Community Language Packs** as data-only plugins. This documentation is authored in English; you can translate any page on demand using the language menu in the top navigation bar, powered by **Google Translate** (loaded only when you choose another language, while code blocks, commands, and API paths stay in English).
 :::
 
 ## Key Capabilities
