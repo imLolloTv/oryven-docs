@@ -6,9 +6,13 @@ Oryven tracks upcoming episodes for your ongoing TV shows and anime, as well as 
 - **Locale-Aware Formatting**: Dates, weekdays, month headers, and localized movie/episode titles automatically follow your active language via `Intl` formatting.
 - **Validated Date Ranges**: Calendar API queries validate requested `from`/`to` date windows to prevent unbounded queries.
 
+## Personal Media Reminders
+
+The **Media Reminders** panel in **Calendar** displays your active (**Upcoming**) and past (**History**) release-driven reminders across movies, whole TV series, specific seasons, and individual episodes. Each title supports one active reminder at a time, with configurable day offsets and notification time. See [Release-Driven Media Reminders](/guide/notifications-pwa#release-driven-media-reminders) for full details.
+
 ## Subscribing from External Calendar Apps (Official Plugin)
 
-Subscribable RFC 5545 `.ics` feeds for **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, and **Nextcloud** are provided exclusively by the official **ICS Calendar** plugin ([`imLolloTv/oryven-plugin-ics-calendar`](https://github.com/imLolloTv/oryven-plugin-ics-calendar)), which uses `ctx.locale` and `ctx.data.getCalendarItems()` for localized titles.
+Subscribable RFC 5545 `.ics` feeds for **Google Calendar**, **Apple Calendar**, **Outlook**, **Thunderbird**, and **Nextcloud** are provided exclusively by the official **ICS Calendar** plugin ([`nloreee/oryven-plugin-ics-calendar`](https://github.com/nloreee/oryven-plugin-ics-calendar)), which uses `ctx.locale` and `ctx.data.getCalendarItems()` for localized titles.
 
 ::: warning Upgrading from `v1.0.0-rc.1` / `v1.0.0-rc.2`
 The legacy core endpoint `GET /api/v1/calendar/feed.ics` was removed in `v1.0.0` (returns `410 Gone`). Install the official **ICS Calendar** plugin and update your calendar subscription URL to `/api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=ory_pat_…`.
@@ -17,7 +21,7 @@ The legacy core endpoint `GET /api/v1/calendar/feed.ics` was removed in `v1.0.0`
 ### Step 1 — Install & Activate the ICS Calendar Plugin
 
 1. Open **Admin → Plugins**.
-2. Install `https://github.com/imLolloTv/oryven-plugin-ics-calendar` (or upload the release `.zip`), approve its permissions, and click **Approve & Activate**.
+2. Install `https://github.com/nloreee/oryven-plugin-ics-calendar` (or upload the release `.zip`), approve its permissions, and click **Approve & Activate**.
 3. Optionally configure `calendarName` (default `Oryven Releases`) and `horizonDays` (default `90`, range `7–365`).
 
 ### Step 2 — Create a Personal API Key

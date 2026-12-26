@@ -1,6 +1,6 @@
 # Contributing to Oryven
 
-We welcome bug reports, feature requests, translations, plugins, and code contributions on [`imLolloTv/oryven`](https://github.com/imLolloTv/oryven).
+We welcome bug reports, feature requests, translations, plugins, and code contributions on [`nloreee/oryven`](https://github.com/nloreee/oryven).
 
 ## Branching Model
 
@@ -15,7 +15,7 @@ Never modify Oryven Core to implement a plugin-specific feature. If a plugin nee
 ## Local Development Setup
 
 ```bash
-git clone https://github.com/imLolloTv/oryven.git
+git clone https://github.com/nloreee/oryven.git
 cd oryven
 bun install
 cp .env.example .env

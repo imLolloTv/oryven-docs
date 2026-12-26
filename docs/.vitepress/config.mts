@@ -89,7 +89,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: "github", link: "https://github.com/imLolloTv/oryven" },
+      { icon: "github", link: "https://github.com/nloreee/oryven" },
     ],
 
     search: {
@@ -97,7 +97,7 @@ export default defineConfig({
     },
 
     editLink: {
-      pattern: "https://github.com/imLolloTv/oryven-docs/edit/main/docs/:path",
+      pattern: "https://github.com/nloreee/oryven-docs/edit/main/docs/:path",
       text: "Edit this page on GitHub",
     },
 

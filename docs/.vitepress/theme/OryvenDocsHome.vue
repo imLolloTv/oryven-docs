@@ -3,7 +3,7 @@ import { ref } from "vue";
 
 const copied = ref(false);
 
-const dockerSnippet = `git clone https://github.com/imLolloTv/oryven.git
+const dockerSnippet = `git clone https://github.com/nloreee/oryven.git
 cd oryven
 cp .env.example .env
 docker compose -f docker-compose.prod.yml up -d`;
@@ -83,7 +83,7 @@ const sections = [
             <a href="/guide/introduction" class="btn-primary">Read the Guide</a>
             <a href="/guide/docker-deployment" class="btn-secondary">Docker Deployment</a>
             <a
-              href="https://github.com/imLolloTv/oryven"
+              href="https://github.com/nloreee/oryven"
               target="_blank"
               rel="noreferrer"
               class="btn-link notranslate"

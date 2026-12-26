@@ -81,7 +81,7 @@ Local password login always works without OIDC. Configure these variables to ena
 | `GITHUB_OAUTH_CLIENT_ID` | *(empty)* | Optional GitHub OAuth App Client ID for private plugin repositories (can also be configured in **Admin → Plugins**). |
 | `GITHUB_OAUTH_CLIENT_SECRET` | *(empty)* | Optional GitHub OAuth App Client Secret. |
 | `PLUGIN_UPDATE_CHECK_INTERVAL_MINUTES` | `360` (6 hours) | Interval between automatic GitHub plugin update checks (`0` disables automatic checks; max `10080`). |
-| `ORYVEN_UPDATES_REPO` | `imLolloTv/oryven` | GitHub repository (`owner/repo`) queried for core Oryven releases. |
+| `ORYVEN_UPDATES_REPO` | `nloreee/oryven` | GitHub repository (`owner/repo`) queried for core Oryven releases. |
 | `ORYVEN_AUTO_UPDATE_WEBHOOK_URL` | *(empty)* | Optional webhook URL called when an admin triggers a core update or when opt-in non-breaking auto-update runs. |
 | `ORYVEN_AUTO_UPDATE_WEBHOOK_TOKEN` | *(empty)* | Optional Bearer token sent in `Authorization: Bearer <token>` to `ORYVEN_AUTO_UPDATE_WEBHOOK_URL`. |
 

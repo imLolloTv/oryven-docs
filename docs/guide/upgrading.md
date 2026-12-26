@@ -63,7 +63,7 @@ docker compose -f docker-compose.prod.yml up -d
 
 Administrators can monitor and trigger Oryven core updates from **Admin → System → Updates**:
 
-- **Automatic Release Checks**: Oryven checks GitHub Releases (`ORYVEN_UPDATES_REPO`, default `imLolloTv/oryven`) on a configurable interval (default **24 hours**) and caches release notes/changelogs locally.
+- **Automatic Release Checks**: Oryven checks GitHub Releases (`ORYVEN_UPDATES_REPO`, default `nloreee/oryven`) on a configurable interval (default **24 hours**) and caches release notes/changelogs locally.
 - **Changelog Preview**: Available releases display their full changelog and explicitly flag **major or breaking upgrades**.
 - **Webhook-Triggered Updates**: If `ORYVEN_AUTO_UPDATE_WEBHOOK_URL` (and optional `ORYVEN_AUTO_UPDATE_WEBHOOK_TOKEN`) is configured, admins can trigger a deployment webhook directly from the UI.
 - **Opt-In Auto-Update**: Administrators can opt in to automatic non-breaking updates within a configurable UTC maintenance window. **Major/breaking releases always require explicit administrator confirmation** and are never auto-applied.
@@ -79,7 +79,13 @@ docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 ```
 
-`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start.
+`oryven_migrate` automatically runs any pending SQL migrations before `oryven_api` and `oryven_worker` start (`0034` through `0045` when upgrading from `v1.1.0`, covering hot-query indexes, the in-app notifications inbox, ignored TV items, seasonal decorations, and release-driven media reminders).
+
+::: warning Upgrading from `v1.1.0` to `v1.2.0` — Mandatory PostgreSQL Backup
+Migration `0045_media_reminders_unique_active.sql` is **forward-only**: before creating the partial unique index enforcing one active reminder per `(user_id, media_item_id)`, it automatically deduplicates any pre-existing multiple active (`upcoming`) reminders on the same title by keeping the most recently updated row and marking older duplicates as `dismissed`.
+
+Always take a full PostgreSQL backup before upgrading—rolling back to `v1.1.0` requires restoring from that backup.
+:::
 
 Oryven v1.2.0 is the current release. Review its release notes before upgrading and keep the full backup until the new stack is healthy.
 

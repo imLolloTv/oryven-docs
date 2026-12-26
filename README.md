@@ -1,6 +1,6 @@
 # Oryven Documentation
 
-Official community-editable documentation site for [Oryven](https://github.com/imLolloTv/oryven), built with [VitePress](https://vitepress.dev/) and automatically deployed to GitHub Pages.
+Official community-editable documentation site for [Oryven](https://github.com/nloreee/oryven), built with [VitePress](https://vitepress.dev/) and automatically deployed to GitHub Pages.
 
 ## Contributing
 
