@@ -8,7 +8,7 @@ All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 
 ## 1. Oryven Wrapped (`v1.2.0`)
 
-- **Repository**: [`imLolloTv/oryven-plugin-wrapped`](https://github.com/imLolloTv/oryven-plugin-wrapped)
+- **Repository**: [`nloreee/oryven-plugin-wrapped`](https://github.com/nloreee/oryven-plugin-wrapped)
 - **What it does**: Generates shareable year-in-review **Wrapped** poster cards (**SVG & PNG**) from your watch statistics, hours watched, top genres, and streaks, accessible from the sidebar (*Wrapped*).
 - **Permissions**: `activity.read`, `library.read`, `ui.register`
 - **Configuration**: Optional `defaultAccent` (`cobalt`, `emerald`, `amber`, `crimson`).
@@ -17,7 +17,7 @@ All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 
 ## 2. ICS Calendar Export (`v2.0.1`)
 
-- **Repository**: [`imLolloTv/oryven-plugin-ics-calendar`](https://github.com/imLolloTv/oryven-plugin-ics-calendar)
+- **Repository**: [`nloreee/oryven-plugin-ics-calendar`](https://github.com/nloreee/oryven-plugin-ics-calendar)
 - **What it does**: Provides an interactive **ICS Calendar** sidebar page and a customizable RFC 5545 `.ics` subscription feed at:
   `GET /api/v1/p/oryven-plugin-ics-calendar/feed.ics?token=<ory_pat_…>` (using `auth: "token"`).
 - **Permissions**: `api.routes` *(sensitive)*, `calendar.read`, `library.read`, `media.read`, `ui.register`
@@ -28,7 +28,7 @@ All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 
 ## 3. Discord Webhooks (`v2.1.0`)
 
-- **Repository**: [`imLolloTv/oryven-plugin-discord`](https://github.com/imLolloTv/oryven-plugin-discord)
+- **Repository**: [`nloreee/oryven-plugin-discord`](https://github.com/nloreee/oryven-plugin-discord)
 - **What it does**: Automatically sends rich **Discord embeds server-side** (in Italian or English, with the official Oryven logo avatar by default) whenever movies or episodes are watched (`activity.created`) or rated/reviewed (`library.item.updated`). Includes an admin-only settings page and a `POST /api/v1/p/oryven-plugin-discord/test` endpoint to verify delivery.
 - **Permissions**: `activity.read`, `library.read`, `events.subscribe`, `api.routes` *(sensitive)*, `network.fetch` *(sensitive; allowlisted to `discord.com` and `discordapp.com`)*, `ui.register`
 - **Configuration**: `webhookUrl` (stored encrypted/secret server-side in PostgreSQL), `botUsername`, `language` (`auto`, `it`, `en`), `avatarUrl`, `notifyWatched`, `notifyRatings`.
@@ -37,7 +37,7 @@ All four plugins target **Oryven Plugin SDK `0.2.0`** and require Oryven `>= 0.1
 
 ## 4. Watch Providers (`v2.2.0`)
 
-- **Repository**: [`imLolloTv/oryven-plugin-watch-providers`](https://github.com/imLolloTv/oryven-plugin-watch-providers)
+- **Repository**: [`nloreee/oryven-plugin-watch-providers`](https://github.com/nloreee/oryven-plugin-watch-providers)
 - **What it does**: Adds a **Where to Watch** section directly on Movie and TV Show detail pages showing regional streaming, rent, and buy availability with direct platform links. Uses Oryven's mediated **`tmdb.read`** API — **no separate TMDB key is needed** in the plugin. Includes a native declarative UI settings page to choose your default country/region.
 - **Permissions**: `api.routes` *(sensitive)*, `tmdb.read`, `media.read`, `library.read`, `ui.register`
 - **Configuration**: `defaultRegion` (`IT`, `US`, `GB`, `DE`, `FR`, `ES`, `CA`, `JP`).

@@ -131,13 +131,14 @@ Requires the `api.routes` permission. Declare each route in `routes`:
 
 Route handlers receive `(req, ctx)` where `ctx` exposes:
 
-- `ctx.config` and `ctx.getSecret(key)`
+- `ctx.locale`, `ctx.userId`, and `ctx.isAdmin` — read-only request context (resolves effective user locale from `users.locale` → instance default → `Accept-Language`)
+- `ctx.config` and `ctx.getSecret(key)` (`secret` fields are masked on config reads and never exposed to browsers)
 - `ctx.storage` (`get`, `set`, `delete`, `list` with `"global"` or `"user"` scope; requires `storage.read` / `storage.write`)
-- `ctx.data` (`getCalendarItems`, `getLibrary`, `getActivity`, `getCollections`)
+- `ctx.data` (`getCalendarItems(from, to)`, `getLibrary({ limit, status })`, `getActivity({ limit })`, `getCollections()` — titles and episode names are automatically localized via `ctx.locale`)
 - `ctx.tmdb` (`isConfigured()`, `get(path, params)` — requires `tmdb.read`, injects the instance's `TMDB_API_KEY` server-side)
 - `ctx.auth` (`resolveOrProvisionIdentity(input)`, `bindIdentityToCurrentUser(input)`, `getCurrentIdentityStatus(issuerSuffix?)`, `unbindIdentityFromCurrentUser(issuerSuffix?)` — requires `auth.session`)
 - `ctx.fetch(url, init)` — requires `network.fetch` and enforces `allowedDomains` + SSRF blocking
-- `ctx.events.emit(type, payload, targetUserId)` — requires `events.emit`
+- `ctx.events.emit(type, payload, targetUserId)` — requires `events.emit`; restricted to `plugin.event` and `plugin.<pluginId>.*` to prevent spoofing core domain events
 
 ### External Authentication & Session Plugins (`auth.session`)
 
@@ -161,24 +162,51 @@ Oryven emits **18 core event types** (`CORE_EVENT_TYPES`):
 
 ## UI Extensions
 
-Declare UI extensions in `uiExtensions` (requires `ui.register`) targeting one of the 5 official points:
+Declare UI extensions in `uiExtensions` (requires `ui.register`) targeting one of the **6 official extension points**:
 
 | Extension Point | Where It Renders |
 | --- | --- |
 | `settings.page` | Listed as a standalone page in `/plugins` (optional `adminOnly: true`) |
 | `navigation.item` | Shown in the sidebar (*Active Plugins*) and listed in `/plugins` |
-| `media.detail.section` | Embedded inside Movie and TV Show detail pages |
+| `media.detail.actions` | Compact plugin action(s) in the Movie/TV Show hero action row alongside Oryven's built-in actions |
+| `media.detail.section` | Full-width section embedded below the main Movie and TV Show details |
 | `dashboard.widget` | Embedded on the Home dashboard |
 | `media.context.action` | Contextual action on media items |
 
+Both `media.detail.actions` and `media.detail.section` receive the same contextual bindings: `context.mediaType` (`movie` or `tv`), `context.tmdbId`, `context.mediaId`, `context.title`, `context.locale`, and `context.extensionId`.
+
+Set `adminOnly: true` on an extension that should only appear for `ADMIN` and `OWNER` users; the API omits those extensions for standard users.
+
 ### Bundled HTML Iframes (`entryPath`)
 
-Point `entryPath` to an HTML file inside your plugin (e.g. `"ui/index.html"`). Include `<link rel="stylesheet" href="/api/v1/plugins/theme.css" />` to inherit Oryven's exact design tokens; Oryven automatically injects `/api/v1/plugins/ui-kit.js` for styled custom dropdowns and iframe auto-resizing.
+Point `entryPath` to an HTML file inside your plugin (e.g. `"ui/index.html"`). Include `<link rel="stylesheet" href="/api/v1/plugins/theme.css" />` to inherit Oryven's exact design tokens; Oryven serves plugin UI assets with strict CSP headers and automatically injects `/api/v1/plugins/ui-kit.js` for styled custom dropdowns and iframe auto-resizing (`oryven:resize`).
 
 ### Declarative Native UI (`declarativeUi` / `uiSchemaPath`)
 
 Instead of an iframe, a UI extension can declare a native Oryven UI schema (`schemaVersion: 1`) using `page`, `card`, `stack`, `input`, `select`, `toggle`, and `button` nodes with built-in actions (`route`, `saveConfig`, `copy`, `link`). Today, **Watch Providers** uses `declarativeUi` for its region settings page.
 
+- **Bundled Button Icons (`iconPath`)**: Declarative `button` nodes may set `iconPath` to a safe relative path bundled inside the plugin archive (for example `ui/logo.svg`). Oryven serves the decorative icon through the plugin asset endpoint beside the accessible button label.
+- **Missing-Config Link Guard**: Declarative `link` actions that interpolate plugin config placeholders are automatically guarded in the UI when the required config value is unset.
+
 ### Client Scripts (`clientScripts`)
 
 For advanced browser integrations, plugins may declare `clientScripts` (`id`, `entryPath`, `publicAssets`), gated behind the sensitive `ui.script` permission.
+
+## Localized Manifests & Community Language Packs
+
+### Localized Plugin Manifests (`locales`)
+
+Plugins can declare optional `locales` overrides in `oryven-plugin.json` to translate their `name`, `description`, `configSchema` labels, and `uiExtensions` titles. Oryven resolves these server-side according to the active request locale.
+
+### Data-Only Community Language Packs (`languagePacks`)
+
+Additional UI languages can be distributed as **data-only language pack plugins** without modifying Oryven Core:
+
+1. Generate a template dictionary from the canonical English dictionary in the Oryven repository:
+
+```bash
+bun scripts/generate-language-pack.ts --locale fr --out ./locales/fr.json
+```
+
+2. Declare `languagePacks` in `oryven-plugin.json`. Language pack plugins are strictly **data-only** (no executable `routes`, `eventHandler`, or `clientScripts`) and cannot override the built-in `en` locale.
+3. On install, Oryven validates the pack JSON structure. Once activated, packs are served via `GET /api/v1/i18n/packs` and `GET /api/v1/i18n/packs/:code`, automatically appearing in **Settings → Language** and **Admin → Default Language**.

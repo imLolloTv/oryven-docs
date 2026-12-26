@@ -1,9 +1,9 @@
 # Contributing to the Documentation
 
-This documentation site is open source and lives in the [`imLolloTv/oryven-docs`](https://github.com/imLolloTv/oryven-docs) GitHub repository.
+This documentation site is open source and lives in the [`nloreee/oryven-docs`](https://github.com/nloreee/oryven-docs) GitHub repository.
 
 ::: info Language Policy
-The documentation site is available in English and Italian. When updating a page, update both language versions where available; technical identifiers, commands, and API names should remain unchanged.
+English is the canonical language for Oryven documentation. Readers can translate any page on demand using the language menu in the top navigation bar, powered by **Google Translate** (loaded lazily only when a non-English language is selected; code blocks, CLI commands, environment variables, and API paths are automatically preserved in English).
 :::
 
 ## Quick Edit in Your Browser
@@ -16,7 +16,7 @@ The documentation site is available in English and Italian. When updating a page
 ## Editing Locally
 
 ```bash
-git clone https://github.com/imLolloTv/oryven-docs.git
+git clone https://github.com/nloreee/oryven-docs.git
 cd oryven-docs
 bun install
 bun run docs:dev

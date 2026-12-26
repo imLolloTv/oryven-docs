@@ -10,14 +10,16 @@ SMTP and HTTP email relay credentials are configured in the Admin UI (**Admin �
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `ORYVEN_VERSION` | `1.1.0` | Docker image tag to pull from GHCR (`1.1.0`, `latest`, or `develop`). |
-| `APP_VERSION` | `1.1.0` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
+| `ORYVEN_VERSION` | `1.2.0` | Docker image tag to pull from GHCR (`1.2.0`, `latest`, or `develop`). |
+| `APP_VERSION` | `1.2.0` | Version reported by the API, UI, and update checker (set from `ORYVEN_VERSION` in compose). |
 | `NODE_ENV` | `development` (`production` in compose) | Runtime environment (`development`, `test`, `production`). |
 | `LOG_LEVEL` | `info` | Structured log verbosity (`debug`, `info`, `warn`, `error`). |
 | `ORYVEN_BIND_ADDRESS` | `127.0.0.1` | Host interface bound by `oryven_web`. Change to `0.0.0.0` for LAN access. |
 | `ORYVEN_PORT` | `8080` | Host port exposed by `oryven_web`. |
 | `APP_URL` | `http://localhost:8080` | Canonical public URL of your Oryven instance (used in OIDC callbacks, emails, and invite links). |
 | `CORS_ORIGIN` | `http://localhost:8080` (`http://localhost:5173` for local Vite dev) | Allowed browser origin for API CORS headers. Matches `APP_URL` in Docker Compose and production. |
+| `LEGAL_CONTROLLER_NAME` | *(empty)* | Public name of this instance's data controller, displayed on `/legal`. |
+| `LEGAL_CONTACT_EMAIL` | *(empty)* | Public contact email for privacy and legal requests, displayed on `/legal`. |
 
 ## PostgreSQL & Storage
 
@@ -79,7 +81,7 @@ Local password login always works without OIDC. Configure these variables to ena
 | `GITHUB_OAUTH_CLIENT_ID` | *(empty)* | Optional GitHub OAuth App Client ID for private plugin repositories (can also be configured in **Admin → Plugins**). |
 | `GITHUB_OAUTH_CLIENT_SECRET` | *(empty)* | Optional GitHub OAuth App Client Secret. |
 | `PLUGIN_UPDATE_CHECK_INTERVAL_MINUTES` | `360` (6 hours) | Interval between automatic GitHub plugin update checks (`0` disables automatic checks; max `10080`). |
-| `ORYVEN_UPDATES_REPO` | `imLolloTv/oryven` | GitHub repository (`owner/repo`) queried for core Oryven releases. |
+| `ORYVEN_UPDATES_REPO` | `nloreee/oryven` | GitHub repository (`owner/repo`) queried for core Oryven releases. |
 | `ORYVEN_AUTO_UPDATE_WEBHOOK_URL` | *(empty)* | Optional webhook URL called when an admin triggers a core update or when opt-in non-breaking auto-update runs. |
 | `ORYVEN_AUTO_UPDATE_WEBHOOK_TOKEN` | *(empty)* | Optional Bearer token sent in `Authorization: Bearer <token>` to `ORYVEN_AUTO_UPDATE_WEBHOOK_URL`. |
 
@@ -97,12 +99,9 @@ You can generate a standard VAPID key pair using the `web-push` CLI:
 npx web-push generate-vapid-keys
 ```
 
-## Anonymous Telemetry
+## Privacy & Telemetry
 
-| Variable | Default | Description |
-| --- | --- | --- |
-| `TELEMETRY_ENABLED` | `true` | Set to `false` to opt out of anonymous version heartbeats. Can also be toggled in **Admin → System**. |
-| `TELEMETRY_ENDPOINT` | *(empty — uses official collectors)* | Custom heartbeat endpoint URL override. See [Anonymous Telemetry](/admin/telemetry). |
+Oryven Core sends **zero telemetry** — no telemetry environment variables exist. See [Privacy, Legal & Sub-Processors](/admin/privacy-and-legal) for controller configuration and external provider disclosures.
 
 ## Background Worker
 

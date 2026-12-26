@@ -1,13 +1,13 @@
 # Imports & Portable Backups
 
-Oryven separates **personal user data** (library entries, ratings, watch history, collections, goals) from **shared catalog metadata** (TMDB/AniList titles) so you can export and restore your archive cleanly.
+Oryven separates **personal user data** (library entries, ratings, watch history, ignored TV seasons/episodes, playback progress, collections, and goals) from **shared catalog metadata** (TMDB/AniList titles) so you can export and restore your archive cleanly.
 
 ## Portable JSON Export & Restore
 
 Open **Settings → Account → Portable Data Export & Restore**:
 
-1. **Export personal data (JSON)**: Downloads a portable JSON snapshot of your library, watch history, collections, and viewing goals.
-2. **Restore from JSON backup**: Upload a previously exported Oryven JSON file. Oryven previews the contents before applying and runs an **idempotent restore** so duplicate watch events and library items are not created.
+1. **Export personal data (JSON)**: Downloads a portable JSON snapshot of your library, watch history, ignored TV seasons/episodes, playback progress, collections (including collection visibility), and viewing goals.
+2. **Restore from JSON backup**: Upload a previously exported Oryven JSON file. Oryven previews the contents before applying and runs an **idempotent restore** that restores activity, TV ignores, playback progress, and collections without creating duplicate watch events or library items.
 
 ## Import Jobs & History
 

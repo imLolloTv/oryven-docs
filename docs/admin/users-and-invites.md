@@ -28,8 +28,9 @@ When creating an invite link:
 - **Revocation**: Revoke any invite link immediately; existing users who already redeemed it are unaffected.
 - **Email Delivery**: If SMTP or HTTP email relay is configured, Oryven can email invite links directly.
 
-## Account Management
+## Account Management & Instance Locale
 
 - **Approve / Decline** pending registrations in `approval_required` mode.
 - **Deactivate / Reactivate** user accounts (deactivated accounts cannot sign in or use API keys).
 - **Trigger Password Reset**: Sends a reset email, or displays a one-time 30-minute reset link in the Admin UI if email is not configured.
+- **Default Instance Language**: Administrators (`ADMIN` / `OWNER`) can set the default language for new users and fallback emails via **Admin → System** (`PATCH /api/v1/admin/locale`), choosing from built-in locales or any active Community Language Pack. Individual users can override their own language in **Settings → Language** (validated against built-in locales and active language packs).
